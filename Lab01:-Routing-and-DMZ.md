@@ -1,3 +1,5 @@
+# Network Diagram
+
 # Lab Summary
 In this lab, we were 
 
