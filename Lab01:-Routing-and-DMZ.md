@@ -3,6 +3,8 @@
 # Lab Summary
 In this lab, we were 
 
+> definitions taken from the internet, not my words!!!!
+
 # Important Terms
 * WAN: Wide Area Network, connects smaller networks (ex LANs)
 * LAN: Local Area Network, group of devices in same location. Allows devices to communicate
