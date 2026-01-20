@@ -5,12 +5,11 @@ In this lab, we were
 
 > definitions taken from the internet, not my words!!!!
 
-# Important Terms
-* WAN: Wide Area Network, connects smaller networks (ex LANs)
-* LAN: Local Area Network, group of devices in same location. Allows devices to communicate
-* default gateway: device, usually a router, that allows access to other networks
-* pfSense: free/open-source firewall, router, and default gateway
-* cabling: the connection of systems/devices to a network
+# Important Terms/Notes
+* WAN IP addresses are different for each student
+* italicized IP addresses are the same for all students
+
+![arch](https://github.com/user-attachments/assets/5bbf30fa-bb07-4558-a6ba-5385dceeeebf)
 
 # Important Commands
 
