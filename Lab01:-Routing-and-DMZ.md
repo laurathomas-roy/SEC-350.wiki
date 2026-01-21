@@ -56,7 +56,13 @@ In this lab, we were tasked with establishing a host on the WAN (rw01), configur
 
 # Lab Procedure
 ## Configuring rw01
-Firstly, I want to ensure that rw01 is on the correct network (WAN) in the hardware devices. Then, I can 
+Firstly, I want to ensure that rw01 is on the correct network (WAN) in the hardware devices. Then, I can launch the VM and configure the following: sudo user, hostname, and static IP.
+
+`passwd` : change champuser pw
+`sudo adduser laura`
+`sudo usermod -aG sudo laura`
+`su laura`
+`sudo hostnamectl set-hostname rw01-laura`
 
 
 This concludes the work for the lab!
