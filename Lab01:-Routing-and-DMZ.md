@@ -1,7 +1,43 @@
 # Network Diagram
 
+![arch](https://github.com/user-attachments/assets/5bbf30fa-bb07-4558-a6ba-5385dceeeebf)
+
 # Lab Summary
-In this lab, we were 
+In this lab, we were tasked with establishing a host on the WAN (rw01), configuring a firewall, and adding two hosts to our DMZ network.
+
+## Configurations
+
+### RW01
+- road warrior linux laptop, sits outside org's network
+- add sudo user
+- config IP (IP, mask, gateway, etc.)
+- config IP route to direct certain traffic to org's DMZ
+
+### FW01
+- vyos router/firewall, connects SEC-350 (ISP), DMZ, and LAN network
+- add/set adapters in proxmox
+- config hostname
+- config IP address config per 3 interfaces
+- set default routing rules
+- set DNS forwarding/rules
+- set NAT rules
+
+### WEB01
+- org's Rocky web server in DMZ
+- add user, set pw, add to wheel
+- set hostname
+- set IPconfig (static), gateway, DNS
+- set firewall rules
+- config as web server
+- config as rsyslog client
+
+### LOG01
+- org's Rocky log server (in DMZ for now)
+- add user, set pw, add to wheel
+- set hostname
+- set IPconfig (static), gateway, DNS
+- set firewall rules
+- config as rsyslog server
 
 > definitions taken from the internet, not my words!!!!
 
@@ -9,9 +45,11 @@ In this lab, we were
 * WAN IP addresses are different for each student
 * italicized IP addresses are the same for all students
 
-![arch](https://github.com/user-attachments/assets/5bbf30fa-bb07-4558-a6ba-5385dceeeebf)
-
 # Important Commands
+
+# Lab Procedure
+
+
 
 This concludes the work for the lab!
 
