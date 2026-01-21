@@ -48,7 +48,8 @@ In this lab, we were tasked with establishing a host on the WAN (rw01), configur
 # Important Commands
 
 # Lab Procedure
-
+## Configuring rw01
+Firstly, I want to ensure that rw01 is on the correct network (WAN) in the hardware devices. Then, I can 
 
 
 This concludes the work for the lab!
