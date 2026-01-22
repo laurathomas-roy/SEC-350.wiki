@@ -155,10 +155,23 @@ Now, I can ping by IP address on web01! However, I am still unable to complete a
 ### Configure fw01 for DNS forwarding
 To resolve DNS, I need to tell fw01 to forward the DNS requests from the DMZ interface:
 
+`set service dns forwarding listen-address 172.16.50.2'<br>
+`set service dns forwarding allow-from 172.16.50.0/29'<br>
+`set service dns forwarding system'
+
+With this, I am now able to resolve DNS!
+
+<img width="853" height="132" alt="image" src="https://github.com/user-attachments/assets/4f4356e4-cf03-4f39-8f22-9beae50db97a" />
+
+## Configuring log01
+> for now, the log server is going to reside on the DMZ network. this will later be placed into a segmented area of our network.
+
+First, make sure log01 is on the DMZ network. Next, configure the IP and hostname, as well as sudo user, similarly as was done with web01.
+
 
 
 This concludes the work for the lab!
 
 # Important Notes
-- I did not restart my rw01 after re-configuring the IP address and it kept the old one, making my fw01 unable to ping google.com. After changing this, I was able to ping!
+- I did not restart my rw01 after re-configuring the IP address and it kept the old one, making my fw01 unable to ping google.com. After changing this, I was able to ping! (I actually just think this was due to the fact I wasn't waiting long enough for the configuration to actually take place, had same problem when DNS forwarding)
 - I had a pretty hard time keeping track of where IP addresses were assigned, as well as their network. To combat this, I made a chart at the top of my lab (will paste in each lab) to have an easier time tracking my IP addresses!
