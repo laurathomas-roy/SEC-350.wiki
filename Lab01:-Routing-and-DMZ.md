@@ -152,6 +152,8 @@ Now, I can ping by IP address on web01! However, I am still unable to complete a
 
 <img width="643" height="269" alt="image" src="https://github.com/user-attachments/assets/f1be3278-fe2a-44b8-9174-618005236e3f" />
 
+### Configure fw01 for DNS forwarding
+To resolve DNS, I need to tell fw01 to forward the DNS requests from the DMZ interface:
 
 
 
@@ -159,3 +161,4 @@ This concludes the work for the lab!
 
 # Important Notes
 - I did not restart my rw01 after re-configuring the IP address and it kept the old one, making my fw01 unable to ping google.com. After changing this, I was able to ping!
+- I had a pretty hard time keeping track of where IP addresses were assigned, as well as their network. To combat this, I made a chart at the top of my lab (will paste in each lab) to have an easier time tracking my IP addresses!
