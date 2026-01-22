@@ -180,6 +180,58 @@ First, make sure log01 is on the DMZ network. Next, configure the IP and hostnam
 
 ### Configuring firewall on web01
 
+<img width="678" height="195" alt="image" src="https://github.com/user-attachments/assets/3ccd6296-fd32-4988-89c1-da7eccdcb28b" />
+
+## Testing httpd on web01 from rw01
+We need to create a static route on rw01, as we need to tell rw01's default gateway (10.0.17.2) that any address in my DMZ it needs to route via my firewall's WAN interface (10.0.17.133).
+
+<img width="857" height="699" alt="image" src="https://github.com/user-attachments/assets/89182202-fd29-4fd9-a2e0-23c6345ce78e" />
+
+After this, I can navigate to http://172.16.50.3 (the IP address of my web server). I am able to see the default apache page!
+
+<img width="1319" height="629" alt="image" src="https://github.com/user-attachments/assets/a26350e8-cad3-4400-a5c0-0654a4641417" />
+
+## Configuring rsyslog services on log01
+I need to figure out how to permanently allow UDP and TCP 514 for syslog traffic permanently, as log01 will receive syslog traffic from fw01 and web01.
+
+> rsyslog was already installed and running on log01. i checked using systemctl status rsyslog.
+
+<img width="779" height="91" alt="image" src="https://github.com/user-attachments/assets/3a794002-0ead-4044-ac8a-18d1695ce6a6" />
+
+<img width="561" height="372" alt="image" src="https://github.com/user-attachments/assets/9c18e1ef-f479-4fd0-a504-65d2d9e0708e" />
+
+To actually retried syslog messages over 514/tcp+udp, the /et/rsyslog.conf file needs to be modified.
+
+> i uncommented these lines and restarted rsyslog!
+
+<img width="559" height="180" alt="image" src="https://github.com/user-attachments/assets/006ff212-f0f2-40fc-9870-a60fa75d411a" />
+ 
+I used the `ss` command to check that it was properly listening to these ports:
+
+<img width="1073" height="112" alt="image" src="https://github.com/user-attachments/assets/d8767366-c817-4ba2-ac3d-66a2577ad6db" />
+
+## Configuring rsyslog client on web01
+On web01, I created a file (**/etc/rsyslog.d/sec350.conf**) with the following info:
+
+`user.notice @172.16.50.5`
+
+> this signifies the syslog facility(user), the syslog priority(notice), UDP(@), and the remote syslog server(IP)!
+
+Lastly, restart rsyslog.
+
+## Test rsyslog from web01 to log01
+On log01, tail -f the /var/log/messages file. Then, on web01, use the local logger util to send a syslog message.
+
+web01: `logger -t test TESTFROMWEB01TOLOG01`<br>
+log01: output!
+
+<img width="1722" height="313" alt="image" src="https://github.com/user-attachments/assets/1a95ce46-af3d-4873-a77a-b62a22f4f4ad" />
+
+## rw01->SSH->web01->SSH->log01
+Below is a layered SSH session with rw01, web01, and log01!
+
+<img width="704" height="335" alt="image" src="https://github.com/user-attachments/assets/6ffef5c2-7bf1-4020-b5f0-485b5aafc016" />
+
 This concludes the work for the lab!
 
 # Important Notes
