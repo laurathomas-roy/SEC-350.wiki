@@ -200,7 +200,7 @@ I need to figure out how to permanently allow UDP and TCP 514 for syslog traffic
 
 <img width="561" height="372" alt="image" src="https://github.com/user-attachments/assets/9c18e1ef-f479-4fd0-a504-65d2d9e0708e" />
 
-To actually retried syslog messages over 514/tcp+udp, the /et/rsyslog.conf file needs to be modified.
+To actually retrieve syslog messages over 514/tcp+udp, the /etc/rsyslog.conf file needs to be modified.
 
 > i uncommented these lines and restarted rsyslog!
 
