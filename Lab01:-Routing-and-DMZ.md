@@ -90,7 +90,19 @@ Exiting allows me to see my newly configured hostname! Logging back in, I can be
 
 ### Interface Assignment
 
+> check if any interfaces are configured w/ DHCP! if there are, I need to run the delete cmd to delete the DHCP config! None of mine are, so I can skip this.
 
+(If needed):
+`configure`
+`delete interfaces ethernet eth0 address dhcp`
+`commit`
+`save`
+
+I now set descriptions for each interface using the following commands for each:
+
+<img width="1634" height="331" alt="image" src="https://github.com/user-attachments/assets/1b7b30e8-10a6-45ca-8194-3df36489b755" />
+
+> eth0 = WAN, eth1 = DMZ, eth2 = LAN
 
 This concludes the work for the lab!
 
