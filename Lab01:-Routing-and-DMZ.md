@@ -110,6 +110,10 @@ Lastly, I configure the DMZ, WAN, and LAN interfaces to the IP addresses from th
 
 `set interfaces ethernet ethX address IPADDRESS/MASK`
 
+<img width="1915" height="581" alt="image" src="https://github.com/user-attachments/assets/db8e1ae2-9bb1-4d11-b19f-f928c47707a7" />
+
+### Gateway and DNS
+The last step on fw01 for now is to set both the default gateway and DNS server to the SEC350-Gateway Firewall at 10.0.17.2 because the WAN interface needs to be informed on how to get out to the internet.
 
 
 
