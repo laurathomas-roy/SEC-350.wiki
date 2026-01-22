@@ -117,6 +117,43 @@ The last step on fw01 for now is to set both the default gateway and DNS server 
 
 <img width="1737" height="543" alt="image" src="https://github.com/user-attachments/assets/d58a017e-575c-453d-b731-db01b4425800" />
 
+Now, I can ping google!
+
+<img width="1919" height="377" alt="image" src="https://github.com/user-attachments/assets/387fea09-8d94-438e-806d-e17ebc31cb31" />
+
+## Configuring web01
+web01 is a Rocky Web Server that will be placed on the DMZ address with **an IP of 172.16.50.3/29**. I want to make sure the network adapter is set to the DMZ network.
+
+Now to set the hostname and IP address with **nmtui**:
+
+<img width="620" height="330" alt="image" src="https://github.com/user-attachments/assets/bbaa2fca-66f3-40a4-bfad-2ad9ac8d3849" />
+
+<img width="437" height="351" alt="image" src="https://github.com/user-attachments/assets/d232dd1a-d9de-4b39-81af-9fe573e82faf" />
+
+For new sudo user:
+
+`useradd laura`
+`passwd laura`
+`usermod -aG wheel laura`
+
+At the moment, I can ping fw01, but I cannot ping google.com or 8.8.8.8. This is because fw01 is not configured to translate IP addresses from the DMZ yet, nor is it configured to forward DNS from the DMZ Subnet. 
+
+## Configuring fw01 for NAT and DNS forwarding
+> these took me forever to get right while typing in, i kept mistyping!
+
+`set nat source rule 10 description "NAT FROM DMZ to WAN"`<br>
+`set nat source rule 10 outbound-interface name eth0`<br>
+`set nat source rule 10 source address 172.16.50.0/29`<br>
+`set nat source rule 10 translation address masquerade`<br>
+
+<img width="963" height="504" alt="image" src="https://github.com/user-attachments/assets/3c8b1dcc-b651-40fd-a357-c6c47a40a75f" />
+
+Now, I can ping by IP address on web01! However, I am still unable to complete a DNS lookup for google.com.
+
+<img width="643" height="269" alt="image" src="https://github.com/user-attachments/assets/f1be3278-fe2a-44b8-9174-618005236e3f" />
+
+
+
 
 This concludes the work for the lab!
 
