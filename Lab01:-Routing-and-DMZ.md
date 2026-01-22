@@ -115,6 +115,7 @@ Lastly, I configure the DMZ, WAN, and LAN interfaces to the IP addresses from th
 ### Gateway and DNS
 The last step on fw01 for now is to set both the default gateway and DNS server to the SEC350-Gateway Firewall at 10.0.17.2 because the WAN interface needs to be informed on how to get out to the internet.
 
+<img width="1737" height="543" alt="image" src="https://github.com/user-attachments/assets/d58a017e-575c-453d-b731-db01b4425800" />
 
 
 This concludes the work for the lab!
