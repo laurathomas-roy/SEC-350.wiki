@@ -155,9 +155,9 @@ Now, I can ping by IP address on web01! However, I am still unable to complete a
 ### Configure fw01 for DNS forwarding
 To resolve DNS, I need to tell fw01 to forward the DNS requests from the DMZ interface:
 
-`set service dns forwarding listen-address 172.16.50.2'<br>
-`set service dns forwarding allow-from 172.16.50.0/29'<br>
-`set service dns forwarding system'
+`set service dns forwarding listen-address 172.16.50.2`<br>
+`set service dns forwarding allow-from 172.16.50.0/29`<br>
+`set service dns forwarding system`
 
 With this, I am now able to resolve DNS!
 
