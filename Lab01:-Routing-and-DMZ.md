@@ -121,4 +121,4 @@ The last step on fw01 for now is to set both the default gateway and DNS server 
 This concludes the work for the lab!
 
 # Important Notes
-- 
+- I did not restart my rw01 after re-configuring the IP address and it kept the old one, making my fw01 unable to ping google.com. After changing this, I was able to ping!
