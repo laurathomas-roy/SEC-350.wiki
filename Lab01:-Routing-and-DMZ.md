@@ -53,9 +53,6 @@ In this lab, we were tasked with establishing a host on the WAN (rw01), configur
 * italicized IP addresses are the same for all students
 * vyOS: fully functional but console based network appliance, router/firewall functionality
 
-
-# Important Commands
-
 # Lab Procedure
 ## Configuring rw01
 Firstly, I want to ensure that rw01 is on the correct network (WAN) in the hardware devices. Then, I can launch the VM and configure the following: sudo user, hostname, and static IP.
