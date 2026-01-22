@@ -51,6 +51,8 @@ In this lab, we were tasked with establishing a host on the WAN (rw01), configur
 # Important Terms/Notes
 * WAN IP addresses are different for each student
 * italicized IP addresses are the same for all students
+* vyOS: fully functional but console based network appliance, router/firewall functionality
+
 
 # Important Commands
 
@@ -63,6 +65,31 @@ Firstly, I want to ensure that rw01 is on the correct network (WAN) in the hardw
 `sudo usermod -aG sudo laura` <br>
 `su laura` <br>
 `sudo hostnamectl set-hostname rw01-laura`
+
+To change the static IP, I navigated to Edit Connections... in the top right corner and configured the IPv4 settings based upon my network and IP address assignment. For me, my WAN IP is 10.0.17.33/24 with a gateway/DNS of 10.0.17.2.
+
+> I could also use nmtui for this step!
+
+Below shows connectivity to the internet via rw01!
+
+<img width="699" height="361" alt="image" src="https://github.com/user-attachments/assets/3d9ba3b3-ee11-44cb-a9f6-5c09d2633d9d" />
+
+## Configuring fw01
+
+Next, we are going to join fw01’s three network interfaces to the appropriate networks, providing routing and NAT service to clients on the networks.
+
+On fw01, I first adjusted the net adapter settings to this **(net0 WAN, net1 LAN)**:
+
+<img width="486" height="47" alt="image" src="https://github.com/user-attachments/assets/53a3b3b5-abae-4da6-a173-f3660173b7bf" />
+
+Turning on the VM, I start by setting the hostname (ignore the current hostname, accidentally set it wrong the first time lol):
+
+<img width="1129" height="391" alt="image" src="https://github.com/user-attachments/assets/ca1ab0f1-e166-4708-b12c-374bc4cfa419" />
+
+Exiting allows me to see my newly configured hostname! Logging back in, I can begin configuring:
+
+### Interface Assignment
+
 
 
 This concludes the work for the lab!
