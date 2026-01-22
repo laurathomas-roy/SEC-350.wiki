@@ -78,7 +78,7 @@ Below shows connectivity to the internet via rw01!
 
 Next, we are going to join fw01’s three network interfaces to the appropriate networks, providing routing and NAT service to clients on the networks.
 
-On fw01, I first adjusted the net adapter settings to this **(net0 WAN, net1 LAN)**:
+On fw01, I first adjusted the net adapter settings to this **(eth0 WAN, eth1 DMZ, eth2 LAN!)**:
 
 <img width="486" height="47" alt="image" src="https://github.com/user-attachments/assets/53a3b3b5-abae-4da6-a173-f3660173b7bf" />
 
@@ -103,6 +103,15 @@ I now set descriptions for each interface using the following commands for each:
 <img width="1634" height="331" alt="image" src="https://github.com/user-attachments/assets/1b7b30e8-10a6-45ca-8194-3df36489b755" />
 
 > eth0 = WAN, eth1 = DMZ, eth2 = LAN
+
+<img width="1918" height="457" alt="image" src="https://github.com/user-attachments/assets/f853be15-3b6e-4a2e-b763-704c1e66840e" />
+
+Lastly, I configure the DMZ, WAN, and LAN interfaces to the IP addresses from the spreadsheet using this command:
+
+`set interfaces ethernet ethX address IPADDRESS/MASK`
+
+
+
 
 This concludes the work for the lab!
 
