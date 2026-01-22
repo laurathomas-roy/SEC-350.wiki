@@ -168,7 +168,17 @@ With this, I am now able to resolve DNS!
 
 First, make sure log01 is on the DMZ network. Next, configure the IP and hostname, as well as sudo user, similarly as was done with web01.
 
+<img width="620" height="321" alt="image" src="https://github.com/user-attachments/assets/dee179c7-b590-4cfe-a528-2ff1d9580e4a" />
 
+> made new user (wheel), passwd, set hostname
+
+<img width="1091" height="476" alt="image" src="https://github.com/user-attachments/assets/4bf9d8b0-185d-4dcf-8233-c26b82ef5885" />
+
+### Configuring httpd on web01
+`sudo dnf install httpd`<br>
+`sudo systemctl start/enable/status httpd`
+
+### Configuring firewall on web01
 
 This concludes the work for the lab!
 
