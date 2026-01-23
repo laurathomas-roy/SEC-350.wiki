@@ -19,4 +19,17 @@ To retrieve the syslog messages over 514/tcp+udp, the /etc/rsyslog.conf file nee
 
 I can use the command `sudo ss -tupan | grep 514` to ensure that it is properly listening on these ports.
 
-Take notes on the configuration steps necessary to create a syslog server and a syslog client
+## Configuring rsyslog client
+On the client, create a file (/etc/rsyslog.d/sec350.conf) with the following info:
+
+        user.notice @REMOTE_SYSLOG_SERVER_IP
+
+> this signifies the syslog facility(user), the syslog priority(notice), UDP(@), and the remote syslog server(IP)!
+
+## Testing rsyslog from client to log server
+
+On the log server, `tail -f /var/log/messages`. Then, on the client, use the local logger util to send a syslog message:
+
+`logger -t test TESTMESSAGE`
+
+You should be able to see logs!
