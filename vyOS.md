@@ -17,6 +17,10 @@ Using the convention from above, all that is needed to set the hostname is this 
 
 `set system host-name fw01-laura`
 
+## Changing Password
+
+
+
 ## Interfaces
 
 ### Delete interfaces
