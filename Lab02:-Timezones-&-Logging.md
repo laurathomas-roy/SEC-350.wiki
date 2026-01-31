@@ -54,7 +54,7 @@ Log01 is done exactly the same, below is the output of log checks (ignore how ma
 <img width="600" height="162" alt="image" src="https://github.com/user-attachments/assets/eabd07a3-0d82-42f5-84f5-757f169a251a" />
 
 ## Set up mgmt01
-
+First, ensure mgmt01's network interface is set to LAN. I then changed the default champuser PW and made a sudo user account for laura. Following this, I set up network config and hostname via `nmtui`: 
 
 ## log01: Log Organization
 
