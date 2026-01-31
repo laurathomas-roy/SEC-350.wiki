@@ -19,7 +19,12 @@ Using the convention from above, all that is needed to set the hostname is this 
 
 ## Changing Password
 
+`set system login user vyos authentication plaintext-password <pw>`
 
+## New Admin User
+
+`set system login user laura full-name "Laura"` <br>
+`set system login user laura authentication plaintext-password <pw>`
 
 ## Interfaces
 
