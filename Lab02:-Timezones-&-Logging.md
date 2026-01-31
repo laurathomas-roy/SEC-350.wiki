@@ -56,6 +56,22 @@ Log01 is done exactly the same, below is the output of log checks (ignore how ma
 ## Set up mgmt01
 First, ensure mgmt01's network interface is set to LAN. I then changed the default champuser PW and made a sudo user account for laura. Following this, I set up network config and hostname via `nmtui`: 
 
+<img width="446" height="182" alt="image" src="https://github.com/user-attachments/assets/fcdac4aa-3c5e-4358-bdfa-54039036ddc7" />
+
+> IP address: 172.16.150.10/24 <br>
+> Gateway/DNS: 172.16.50.2 <br>
+> Hostname: mgmt01-laura
+
+Going onto fw01, I began to configure the NAT source rule from LAN to WAN for mgmt01.
+
+<img width="865" height="323" alt="image" src="https://github.com/user-attachments/assets/d2e29da8-d56d-436a-9e61-5e852b4c8c54" />
+
+Now, I need to resolve DNS via DNS forwarding:
+
+<img width="838" height="212" alt="image" src="https://github.com/user-attachments/assets/4ae599ec-9899-414c-9e8b-4aed65122cc5" />
+
+Lastly, I changed the default account password and made a new user using [my vyOS document](https://github.com/laurathomas-roy/SEC-350/wiki/vyOS).
+
 ## log01: Log Organization
 
 ### Custom rsyslog drop-in file
