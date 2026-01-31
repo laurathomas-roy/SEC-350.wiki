@@ -70,7 +70,22 @@ Now, I need to resolve DNS via DNS forwarding:
 
 <img width="838" height="212" alt="image" src="https://github.com/user-attachments/assets/4ae599ec-9899-414c-9e8b-4aed65122cc5" />
 
+It works!
+
+<img width="443" height="231" alt="image" src="https://github.com/user-attachments/assets/293c8a12-7655-49b6-bceb-0592bc9bb21d" />
+
 Lastly, I changed the default account password and made a new user using [my vyOS document](https://github.com/laurathomas-roy/SEC-350/wiki/vyOS).
+
+Now it's time to switch back to mgmt01 and install Chrome Remote Desktop! I first navigated to https://remotedesktop.google.com/headless and typed in my school credentials. Starting the "Set up via SSH" process, I downloaded the Debian Linux version of CRD. After downloading, I ran the following commands to install:
+
+`sudo apt-get update` <br>
+`sudo apt install /home/laura/Downloads/chrome-remote-desktop_current_amd64.deb`
+
+Going back to the browser, I hit authorize and selected the Debian Linux command. I then copied and pasted the command into mgmt01's cmd, setting a pin for the connection.
+
+To finalize my connection, I logged out of mgmt01 from Proxmox. Navigating to remotedesktop.google.com/access on my workstation, I can connect!
+
+<img width="811" height="400" alt="image" src="https://github.com/user-attachments/assets/fc02e57d-9844-46db-a00e-cf71ef34693d" />
 
 ## log01: Log Organization
 
