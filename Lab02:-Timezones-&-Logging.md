@@ -22,8 +22,29 @@ In this lab, we were tasked with setting up our systems to record the timezone w
 
 # Lab Procedure
 ## rw01
+By looking at a log from rw01, I can see that the log entry does not include the timezone or the year. We want to change this!
+
+<img width="510" height="117" alt="image" src="https://github.com/user-attachments/assets/d4c977b0-5369-42e2-94a4-f0cc5ba61cb4" />
+
+Navigating to **/etc/rsyslog.conf**, I commented out the line highlighted below. This will make it use high precision timestamps. I restarted rsyslog on rw01 after!
+
+<img width="503" height="205" alt="image" src="https://github.com/user-attachments/assets/efaac269-21e6-44d1-b6cb-7419867a4ad6" />
+
+<img width="499" height="134" alt="image" src="https://github.com/user-attachments/assets/c4a00764-ff25-4578-b3ce-8ad58f869d78" />
+
+> at the current moment, it is logging the local timezone (UTC). also, we are missing the year, which can be added later via remote syslog or siem server!
 
 ### Apply Changes to web01 and log01
+
+On web01, I commented out the following line of the same conf file (and restarted rsyslog):
+
+<img width="581" height="42" alt="image" src="https://github.com/user-attachments/assets/4ef0d042-be57-4c98-b56e-d392253943f8" />
+
+<img width="633" height="119" alt="image" src="https://github.com/user-attachments/assets/0e2d7480-2b2d-4f57-931f-12961e0a286f" />
+
+Log01 is done exactly the same, below is the output of log checks (ignore how many tests I ran):
+
+<img width="600" height="162" alt="image" src="https://github.com/user-attachments/assets/eabd07a3-0d82-42f5-84f5-757f169a251a" />
 
 ## Set up mgmt01
 
