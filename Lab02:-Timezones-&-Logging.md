@@ -48,6 +48,7 @@ Log01 is done exactly the same, below is the output of log checks (ignore how ma
 
 ## Set up mgmt01
 
+
 ## log01: Log Organization
 
 ### Custom rsyslog drop-in file
