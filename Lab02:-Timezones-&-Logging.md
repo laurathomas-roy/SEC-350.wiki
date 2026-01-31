@@ -14,6 +14,13 @@ In this lab, we were tasked with setting up our systems to record the timezone w
 
 ## Configurations
 
+### MGMT01
+- placed on LAN
+- configure IP
+- change default PW, named admin
+- NAT source rule for LAN
+- add DNS forwarding entries
+- install Chrome Remote Desktop
 
 > definitions taken from the internet, not my words!!!!
 
