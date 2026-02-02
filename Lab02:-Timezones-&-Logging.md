@@ -122,8 +122,22 @@ I now want to ssh between rw01 and web01, making sure to mess up the password/us
 
 <img width="1206" height="285" alt="image" src="https://github.com/user-attachments/assets/8bff45c5-a302-4d81-b888-9730292519c1" />
 
-
 ## fw01: Logging Authorization Events
+Lastly, we adjusted the vyOS config to send auth messages from fw01 to log01! Before doing this, however, I changed the vyOS password using the following command (with config, commit, save):
+
+`set system login user vyos authentication plaintext-password <pw>`
+
+Again, using the same config/commit/save format, I used the following command to begin the flow of logs:
+
+`set system syslog remote 172.16.50.5 facility authpriv level info`
+
+Now, I continuously logged in and out of vyOS, using wrong usernames and passwords, as well as some correct attempts. This will spawn logs for log01. To check these logs in an efficient manner, I installed tree (`sudo dnf install tree`) to get the following view:
+
+<img width="329" height="199" alt="image" src="https://github.com/user-attachments/assets/36120aad-9ffe-4023-bd3b-8cac9ebe15c4" />
+
+I can see my fw01 logs now!
+
+<img width="1263" height="230" alt="image" src="https://github.com/user-attachments/assets/ed397d69-24ba-4578-97fc-61cc0d8261c5" />
 
 This concludes the work for the lab!
 
