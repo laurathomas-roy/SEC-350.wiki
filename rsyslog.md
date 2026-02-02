@@ -42,3 +42,9 @@ Now, to make our own custom "drop-in" configuration file for sec350. I started b
 > I had to install wget using `sudo dnf install wget`
 
 This config file will dynamically create/name files based upon the hostname, date, and process name!
+
+## web01: Logging Authorization Events
+Now, logging auth events! Going to web01, I modify the rsyslog client config (**/etc/rsyslog.d/sec350.conf**) so authentication events are forwarded to the log server. I achieve this by adding a line called authpriv:
+
+<img width="215" height="40" alt="image" src="https://github.com/user-attachments/assets/1a10b191-249d-4503-b5e7-2e11049e30db" />
+
