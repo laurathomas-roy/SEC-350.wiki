@@ -5,6 +5,7 @@ Welcome to the SEC-350 wiki!
 ## General Documentation
 * [[vyOS]]
 * [[syslog]]
+* [[misc config]]
 
 ## Module 01: Introduction, Routing and DMZ
 ### LABS
