@@ -1,4 +1,4 @@
-# syslog
+# rsyslog
 
 First, you need to check that rsyslog is already installed and running on the server using `systemctl status rsyslog`. If not installed:
 
