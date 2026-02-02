@@ -33,3 +33,12 @@ On the log server, `tail -f /var/log/messages`. Then, on the client, use the loc
 `logger -t test TESTMESSAGE`
 
 You should be able to see logs!
+
+### Custom rsyslog drop-in file
+Now, to make our own custom "drop-in" configuration file for sec350. I started by changing my directory to **/etc/rsyslog.d** and wget the following Github URL:
+
+<img width="938" height="393" alt="image" src="https://github.com/user-attachments/assets/0a3ff953-5550-4c08-8fda-0fb9ec288b35" />
+
+> I had to install wget using `sudo dnf install wget`
+
+This config file will dynamically create/name files based upon the hostname, date, and process name!
