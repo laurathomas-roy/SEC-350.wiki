@@ -1,6 +1,5 @@
 # Network Diagram
-
-<img width="698" height="466" alt="image" src="https://github.com/user-attachments/assets/78ac6530-b235-4cca-9159-2f98c6cca8f5" />
+ADD!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 |      | FW01, EDGE01       | WEB01, nginx   | LOG01          | JUMP           | RW01,traveler     | WKS01            | FW-MGMT         | MGMT01(linux)    | wazuh(mgmt)      | MGMT02(windows)  | CA               |
 |------|--------------------|----------------|----------------|----------------|-------------------|------------------|-----------------|------------------|------------------|------------------|------------------|
@@ -14,13 +13,22 @@ In this lab, we segmented our network by adding a new firewall and new network (
 
 ## Configurations
 
-### MGMT01
+### WKS01
 - placed on LAN
-- configure IP
+- configure IP/hostname
 - change default PW, named admin
-- NAT source rule for LAN
+- NAT source rule for NAT FROM MGMT to WAN
 - add DNS forwarding entries
-- install Chrome Remote Desktop
+
+### FW-MGMT
+- placed on MGMT
+- configure IP/hostname
+- change default PW, named admin
+
+### MGMT02
+- placed on MGMT
+- configure IP/hostname
+- change default PW, named admin
 
 > definitions taken from the internet, not my words!!!!
 
