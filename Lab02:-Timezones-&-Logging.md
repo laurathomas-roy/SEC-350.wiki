@@ -88,18 +88,44 @@ To finalize my connection, I logged out of mgmt01 from Proxmox. Navigating to re
 <img width="811" height="400" alt="image" src="https://github.com/user-attachments/assets/fc02e57d-9844-46db-a00e-cf71ef34693d" />
 
 ## log01: Log Organization
+Right now, we have our logs stored in log01's /var/log/messages. To better organize, we are going to store our logs into a directory hierarchy! Starting off, I navigated back to log01's **/etc/rsyslog.conf** file and re-commented out the following lines:
+
+<img width="477" height="155" alt="image" src="https://github.com/user-attachments/assets/38c67b40-58fd-4c7b-822b-8d4730e12f3f" />
 
 ### Custom rsyslog drop-in file
+Now, to make our own custom "drop-in" configuration file for sec350. I started by changing my directory to **/etc/rsyslog.d** and wget the following Github URL:
+
+<img width="938" height="393" alt="image" src="https://github.com/user-attachments/assets/0a3ff953-5550-4c08-8fda-0fb9ec288b35" />
+
+> I had to install wget using `sudo dnf install wget`
+
+This config file will dynamically create/name files based upon the hostname, date, and process name!
 
 ### Restart rsyslog and test
+To restart rsyslog, I typed `sudo systemctl restart rsyslog`. Following this, I navigated to web01 and ran a logger test:
+
+<img width="462" height="38" alt="image" src="https://github.com/user-attachments/assets/570e4620-75e8-419d-aa4c-d17c1bb9108e" />
+
+Going back to log01, I can check that a file was created with the log!
+
+<img width="754" height="88" alt="image" src="https://github.com/user-attachments/assets/14d03bbb-de06-4f5d-b932-ad2aa2d4f725" />
 
 ## web01: Logging Authorization Events
+Now, logging auth events! Going to web01, I modify the rsyslog client config (**/etc/rsyslog.d/sec350.conf**) so authentication events are forwarded to the log server. I achieve this by adding a line called authpriv:
+
+<img width="215" height="40" alt="image" src="https://github.com/user-attachments/assets/1a10b191-249d-4503-b5e7-2e11049e30db" />
 
 ### rw01 -> ssh -> web01
+I now want to ssh between rw01 and web01, making sure to mess up the password/username at least once. This is what will spawn an authorization failed log.
+
+<img width="387" height="164" alt="image" src="https://github.com/user-attachments/assets/f39272c7-e420-477d-a075-31f1b2b61021" />
+
+<img width="1206" height="285" alt="image" src="https://github.com/user-attachments/assets/8bff45c5-a302-4d81-b888-9730292519c1" />
+
 
 ## fw01: Logging Authorization Events
 
 This concludes the work for the lab!
 
 # Important Notes
-- 
+- I forgot to restart rsyslog after changing the web01 and I wasn't getting any auth logs:( Don't forget to restart your services!!!!!!
