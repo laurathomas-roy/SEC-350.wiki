@@ -189,7 +189,32 @@ I made a new `week3` directory and added these two files to it for easy transfer
 
 > turn off ssh on both fw01 and fw-mgmt with `delete service ssh`!
 
-This concludes the work for the lab!
+### Configuring Github connection
+I first went to my repo `Code` tab and took note of my SSH access text:
+
+<img width="388" height="223" alt="image" src="https://github.com/user-attachments/assets/a7f52c43-e7e8-4521-8849-6fc43735b484" />
+
+Then, I created ssh keys in super user:
+
+`ssh-keygen -t ed25519 -C "laura.thomas-roy@mymail.champlain.edu"<br>
+`eval "$(ssh-agent -s)"`<br>
+`ssh-add /root/.ssh/id_ed25519`<br>
+`cat /root/.ssh/id_ed25519.pub`
+
+Copy the key and navigate to Github via browser. Navigating to Deploy Keys, I added a new key by pasting the key in and allowing write access. Test connectivity with the following command:
+
+`ssh -T git@github.com`
+
+Lastly, I installed git on mgmt01:
+
+`apt-get install git`
+
+Now I can clone the repo (`git clone <repo's SSH link>`)
+
+I moved the week3 folder into the new SEC-350 folder add *, commit, and push!
+
+**This concludes the work for the lab!**
 
 # Important Notes
 * I kept getting really confused with IP and networking config between this class and 265. To make it a lot easier for myself, I kept my IP assignment table and network diagram up on the screen next to me.
+* I accidentally messed up Github config with sudo permissions, I ended having to change file permissions a bit to get it to work!
