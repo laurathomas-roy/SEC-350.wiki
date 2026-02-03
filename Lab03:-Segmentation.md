@@ -156,10 +156,38 @@ With the config set, I can now ping google (internet connectivity) and curl my w
 
 <img width="689" height="363" alt="image" src="https://github.com/user-attachments/assets/133d58d1-4440-4fd6-92c6-8bac4ca799e9" />
 
-
 ### Update client logging configurations
+With log01 gone, I want to remove the log forwarding messages from the vyOS syslog/web01 client config. In the future, we will have Wazuh agents to do our bidding!
 
+First, I removed my rsyslog dropin configuration from /etc/rsyslog.d on web01.
 
+<img width="203" height="34" alt="image" src="https://github.com/user-attachments/assets/67bf7464-3077-47c1-9845-0029d71da0a8" />
+
+Next, I deleted the syslog host from the 172.16.50.5 setting from config on fw01:
+
+<img width="521" height="152" alt="image" src="https://github.com/user-attachments/assets/1c6a42cb-6407-4f3b-acaa-dc24a5c6410e" />
+
+### Export Firewall Configurations
+**On fw01:**
+
+`show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" >> /config/fw01-conf.txt`
+
+(config) `set service ssh` (commit, save)
+
+**On fw-mgmt:**
+
+`show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" >> /config/fw-mgmt-conf.txt`
+
+(config) `set service ssh` (commit, save)
+
+**On mgmt01:**
+
+`sudo scp laura@172.16.150.2:/config/fw01-conf.txt .`<br>
+`sudo scp laura@172.16.200.2:/config/fw-mgmt-conf.txt .`<br>
+
+I made a new `week3` directory and added these two files to it for easy transfer.
+
+> turn off ssh on both fw01 and fw-mgmt with `delete service ssh`!
 
 This concludes the work for the lab!
 
