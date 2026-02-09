@@ -17,15 +17,46 @@ In this lab, we configured a SIEM, Wazuh, to retrieve information from our endpo
 * 
 
 # Lab Procedure
-## Installation
+## WAZUH
+
+### Installation
 Starting off, I ran the following command on my Wazuh server for a single node installation:
 
 > the -i is added to ignore the minimum requirements of 2CPU and 4GB RAM!
 
-I made sure to take note of my admin password (put it in my password manager)
+After install, I made sure to take note of my admin password (put it in my password manager).
 
-## Wazuh/OSSEC Agent on web01
+Navigating to https://<wazuh-dashboard-ip> on mgmt01, I can see the interface of my Wazuh server!
 
+—--------------------------------SCREENSHOT OF SERVER FROM MGMT
+
+### Wazuh/OSSEC Agent on web01
+
+First, I navigated to the Groups Screen and created a new group called “linux:”
+
+—--------------------------------NEW GROUP
+
+Navigating to the Agents Screen, I deployed a new agent with the following configuration:
+
+Redhat/CentoS
+CentOS 6 or higher (Note, it will work on Rocky)
+x86_64
+172.16.200.10
+Linux
+This will give you syntax for a command that you can run on Web01 to install the agent, but first … 
+Install chkconfig on web01
+Then run the wazuh provided commands on web01 
+Use the systemctl commands provided by Wazuh to Start the Wazuh agent on web01
+
+I can now see the registered agent on web01!
+
+—--------------------------REGISTERED AGENT
+
+To test logs/events, I attempted an SSH login using an invalid user on web01. I was able to find the associated event!
+
+—--------------------------SSH EVENT
+
+## NETWORK FIREWALLS
 
 
 **This concludes the work for the lab!**
