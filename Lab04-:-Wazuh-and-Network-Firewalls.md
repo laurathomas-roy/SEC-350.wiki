@@ -20,7 +20,9 @@ In this lab, we configured a SIEM, Wazuh, to retrieve information from our endpo
 ## Installation
 Starting off, I ran the following command on my Wazuh server for a single node installation:
 
-> the -i is added to ignore the minimum requirements 
+> the -i is added to ignore the minimum requirements of 2CPU and 4GB RAM!
+
+I made sure to take note of my admin password (put it in my password manager)
 
 ## Wazuh/OSSEC Agent on web01
 
