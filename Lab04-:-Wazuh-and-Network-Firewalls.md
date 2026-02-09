@@ -22,13 +22,17 @@ In this lab, we configured a SIEM, Wazuh, to retrieve information from our endpo
 ### Installation
 Starting off, I ran the following command on my Wazuh server for a single node installation:
 
+<img width="928" height="25" alt="image" src="https://github.com/user-attachments/assets/2aea7aa1-3f1d-41bf-8670-ef10e8d83a35" />
+
 > the -i is added to ignore the minimum requirements of 2CPU and 4GB RAM!
 
 After install, I made sure to take note of my admin password (put it in my password manager).
 
+<img width="698" height="48" alt="image" src="https://github.com/user-attachments/assets/f14fff7f-0172-45ce-ac6a-eb22c191b5f2" />
+
 Navigating to https://<wazuh-dashboard-ip> on mgmt01, I can see the interface of my Wazuh server!
 
-—--------------------------------SCREENSHOT OF SERVER FROM MGMT
+<img width="1250" height="745" alt="image" src="https://github.com/user-attachments/assets/daa62ebe-7971-4a6e-904d-b9a4b18e0efb" />
 
 ### Wazuh/OSSEC Agent on web01
 
