@@ -15,3 +15,7 @@ Welcome to the SEC-350 wiki!
 
 ### Module 03: Segmentation
 * [[Lab03: Segmentation]]
+
+### Module 04: Network Firewalls
+* [[Lab04.1: Wazuh]]
+* [[Lab04.2: Network Firewalls]]
