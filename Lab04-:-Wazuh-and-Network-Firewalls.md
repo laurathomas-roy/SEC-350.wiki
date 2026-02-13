@@ -9,12 +9,14 @@ HI !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 | MGMT | -                  | -              | -              | -              | -                 | -                | 172.16.200.2/28 | -                | 172.16.200.10/28 | 172.16.200.11/28 | 172.16.200.12/28 |
 
 # Lab Summary
-In this lab, we configured a SIEM, Wazuh, to retrieve information from our endpoints for analysis. 
+In this lab, we configured a SIEM, Wazuh, to retrieve information from our endpoints for analysis. We also 
 
 > definitions taken from the internet, not my words!!!!
 
 # Important Terms/Notes
-* 
+* Agent File Location: `/var/ossec/etc/shared/...`
+* Agent Logs Location: `/var/ossec/logs/ossec.log`
+* [More File Locations](https://documentation.wazuh.com/current/user-manual/reference/centralized-configuration.html)
 
 # Lab Procedure
 ## WAZUH
@@ -38,7 +40,9 @@ Navigating to https://<wazuh-dashboard-ip> on mgmt01, I can see the interface of
 
 First, I navigated to the Groups Screen and created a new group called “linux:”
 
-—--------------------------------NEW GROUP
+<img width="501" height="298" alt="image" src="https://github.com/user-attachments/assets/f86a9ff0-55af-4a98-bb47-23d384af8d63" />
+
+<img width="541" height="292" alt="image" src="https://github.com/user-attachments/assets/f75c1c6b-124d-41b6-9ebc-ba1d2f91033b" />
 
 Navigating to the Agents Screen, I deployed a new agent with the following configuration:
 
@@ -52,13 +56,19 @@ Navigating to the Agents Screen, I deployed a new agent with the following confi
     Then run the wazuh provided commands on web01 
     Use the systemctl commands provided by Wazuh to Start the Wazuh agent on web01
 
+<img width="267" height="79" alt="image" src="https://github.com/user-attachments/assets/6fe35ac9-3653-4308-9036-5745f04caf36" />
+
+<img width="555" height="266" alt="image" src="https://github.com/user-attachments/assets/7765a1ed-d4b9-4ce5-affd-fc665cfe5c24" />
+
+<img width="556" height="120" alt="image" src="https://github.com/user-attachments/assets/851007d9-1605-4eb0-9931-c17a1dd0718d" />
+
 I can now see the registered agent on web01!
 
-—--------------------------REGISTERED AGENT
+<img width="1112" height="588" alt="image" src="https://github.com/user-attachments/assets/09763523-f9bf-457c-91f8-9e46b41972e0" />
 
 To test logs/events, I attempted an SSH login using an invalid user on web01. I was able to find the associated event!
 
-—--------------------------SSH EVENT
+<img width="1219" height="622" alt="image" src="https://github.com/user-attachments/assets/d937e801-d430-4faf-89cb-2f335a7fce89" />
 
 ## NETWORK FIREWALLS
 
