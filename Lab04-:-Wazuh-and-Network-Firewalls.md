@@ -58,7 +58,7 @@ Navigating to the Agents Screen, I deployed a new agent with the following confi
 
 <img width="267" height="79" alt="image" src="https://github.com/user-attachments/assets/6fe35ac9-3653-4308-9036-5745f04caf36" />
 
-<img width="555" height="266" alt="image" src="https://github.com/user-attachments/assets/7765a1ed-d4b9-4ce5-affd-fc665cfe5c24" />
+<img width="569" height="140" alt="image" src="https://github.com/user-attachments/assets/958c6613-2224-4762-9f0a-0a99d98bb1c9" />
 
 <img width="556" height="120" alt="image" src="https://github.com/user-attachments/assets/851007d9-1605-4eb0-9931-c17a1dd0718d" />
 
