@@ -42,15 +42,15 @@ First, I navigated to the Groups Screen and created a new group called “linux:
 
 Navigating to the Agents Screen, I deployed a new agent with the following configuration:
 
-Redhat/CentoS
-CentOS 6 or higher (Note, it will work on Rocky)
-x86_64
-172.16.200.10
-Linux
-This will give you syntax for a command that you can run on Web01 to install the agent, but first … 
-Install chkconfig on web01
-Then run the wazuh provided commands on web01 
-Use the systemctl commands provided by Wazuh to Start the Wazuh agent on web01
+    Redhat/CentoS
+    CentOS 6 or higher (Note, it will work on Rocky)
+    x86_64
+    172.16.200.10
+    Linux
+    This will give you syntax for a command that you can run on Web01 to install the agent, but first … 
+    Install chkconfig on web01
+    Then run the wazuh provided commands on web01 
+    Use the systemctl commands provided by Wazuh to Start the Wazuh agent on web01
 
 I can now see the registered agent on web01!
 
