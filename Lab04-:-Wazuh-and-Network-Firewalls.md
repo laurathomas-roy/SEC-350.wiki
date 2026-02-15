@@ -207,6 +207,58 @@ Lastly, we configured our firewall to allow all connections on WAN:
 
 <img width="1254" height="299" alt="image" src="https://github.com/user-attachments/assets/93603471-b5d5-441f-bed0-804bb027b4a2" />
 
+### Configure WAN-to-LAN Firewall
+
+`set firewall ipv4 name WAN-to-LAN default-action drop`<br>
+`set firewall ipv4 name WAN-to-LAN default-log `<br>
+`set firewall zone LAN from WAN firewall name WAN-to-LAN`<br>
+`set firewall ipv4 name WAN-to-LAN rule 1 description "Allow packets back from WAN to LAN"`<br>
+`set firewall ipv4 name LAN-to-WAN rule 1 action accept`<br>
+`set firewall ipv4 name LAN-to-WAN rule 1 state established`
+
+I can now navigate the internet!
+
+<img width="1082" height="621" alt="image" src="https://github.com/user-attachments/assets/0dcbe652-6392-4993-82cb-80faaa92cad0" />
+
+### Configure LAN to DMZ Firewall
+We want wks01 to be able to browse web01 and we want mgmt01 to be able to ssh into anything on the DMZ. To do this, I want to create firewall rules that allow:
+
+- 80/tcp from LAN to web01
+- 22/tcp from mgmt01 to the DMZ
+
+For 80/tcp:
+
+`set firewall ipv4 name LAN-to-DMZ rule 20 description "Allow 80/tcp from LAN to web01"`<br>
+`set firewall ipv4 name LAN-to-DMZ rule 20 action accept`<br>
+`set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.3`<br>
+`set firewall ipv4 name LAN-to-DMZ rule 20 destination port 80`<br>
+`set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp`
+
+For 22/tcp:
+
+`set firewall ipv4 name LAN-to-DMZ rule 21 description "Allow 22/tcp from mgmt01 to DMZ"`<br>
+`set firewall ipv4 name LAN-to-DMZ rule 21 action accept`<br>
+`set firewall ipv4 name LAN-to-DMZ rule 21 source address 172.16.150.10`<br>
+`set firewall ipv4 name LAN-to-DMZ rule 21 destination port 22`<br>
+`set firewall ipv4 name LAN-to-DMZ rule 21 protocol tcp`
+
+### DMZ to LAN Firewall
+To allow the established traffic back through:
+
+`set firewall ipv4 name DMZ-to-LAN rule 1 description "Allow packets back from DMZ to LAN"`<br>
+`set firewall ipv4 name DMZ-to-LAN rule 1 action accept`<br>
+`set firewall ipv4 name DMZ-to-LAN rule 1 state established`
+
+I can now access web01 via wks01!
+
+<img width="710" height="257" alt="image" src="https://github.com/user-attachments/assets/7ad78bc5-024e-4993-a6ae-5ce47942787a" />
+
+I am able to ssh to web01 from mgmt01 now! I can see incorrect attempts via Wazuh:
+
+<img width="1687" height="876" alt="image" src="https://github.com/user-attachments/assets/ff7d2aef-ad1a-4dae-8cc0-9c969ef304e9" />
+
+--------------
+## Configuring fw-mgmt
 
 
 **This concludes the work for the lab!**
