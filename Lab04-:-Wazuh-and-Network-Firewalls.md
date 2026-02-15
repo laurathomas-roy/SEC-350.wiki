@@ -157,6 +157,24 @@ After configuration, I can test wget again.
 
 <img width="882" height="657" alt="image" src="https://github.com/user-attachments/assets/c46f8c53-8bdf-408d-996f-c29e8ea2092b" />
 
+### DMZ and LAN Traffic Firewalls
+Now, we want to create default firewalls for LAN and DMZ & link them to zone policies. I used the following commands:
+
+`set firewall ipv4 name DMZ-to-LAN default-action drop`<br>
+`set firewall ipv4 name LAN-to-DMZ default-action drop`<br>
+`set firewall ipv4 name DMZ-to-LAN default-log`<br>
+`set firewall ipv4 name LAN-to-DMZ default-log`
+
+To link them to zones:
+
+`set firewall zone LAN from DMZ firewall name DMZ-to-LAN`<br>
+`set firewall zone DMZ from LAN firewall name LAN-to-DMZ`
+
+My configurations now look like this!
+
+<img width="1251" height="766" alt="image" src="https://github.com/user-attachments/assets/0c3a8144-1196-4279-8808-523fee9c8f63" />
+
+<img width="962" height="380" alt="image" src="https://github.com/user-attachments/assets/9bb206cb-066e-459e-8861-1c8affb86ab9" />
 
 
 
