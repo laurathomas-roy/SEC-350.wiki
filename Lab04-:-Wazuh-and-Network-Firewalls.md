@@ -176,6 +176,36 @@ My configurations now look like this!
 
 <img width="962" height="380" alt="image" src="https://github.com/user-attachments/assets/9bb206cb-066e-459e-8861-1c8affb86ab9" />
 
+### Allow Wazuh Agent Communications
+For Wazuh, we need to allow ports 1514,1515/TCP through the DMZ-to-LAN firewall:
+
+`set firewall ipv4 name DMZ-to-LAN rule 10 description "Allow Wazuh agent communications"`<br>
+`set firewall ipv4 name DMZ-to-LAN rule 10 action accept`<br>
+`set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10`<br>
+`set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514-1515`<br>
+`set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp`
+
+<img width="1446" height="347" alt="image" src="https://github.com/user-attachments/assets/ea9edc58-2334-4509-a6cb-4ee32760e548" />
+
+### Allow established Wazuh traffic back
+As done before, we need to allow traffic back through the related firewall, LAN-to-DMZ:
+
+`set firewall ipv4 name LAN-to-DMZ rule 1 description "Allow packets back from LAN to DMZ"`
+`set firewall ipv4 name LAN-to-DMZ rule 1 action accept`
+`set firewall ipv4 name LAN-to-DMZ rule 1 state established`
+
+<img width="1271" height="338" alt="image" src="https://github.com/user-attachments/assets/2f6b042e-d0b8-4d32-9d98-ee3e465ff928" />
+
+### Configure LAN-to-WAN Firewall
+Lastly, we configured our firewall to allow all connections on WAN:
+
+`set firewall ipv4 name LAN-to-WAN default-action drop`<br>
+`set firewall ipv4 name LAN-to-WAN default-log`<br>
+`set firewall zone WAN from LAN firewall name LAN-to-WAN`<br>
+`set firewall ipv4 name LAN-to-WAN rule 1 description "Allow LAN to WAN all connections"`<br>
+`set firewall ipv4 name LAN-to-WAN rule 1 action accept`
+
+<img width="1254" height="299" alt="image" src="https://github.com/user-attachments/assets/93603471-b5d5-441f-bed0-804bb027b4a2" />
 
 
 
