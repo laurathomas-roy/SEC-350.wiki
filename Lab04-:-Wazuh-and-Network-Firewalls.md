@@ -125,6 +125,40 @@ In this below log, I am able to see the default drop rule for WAN-to-DMZ via eth
 
 <img width="1919" height="138" alt="image" src="https://github.com/user-attachments/assets/71d66315-3c4a-4b32-9421-6527bcfd7c94" />
 
+### Allow HTTP Inbound
+Now, I want to allow http traffic from the WAN to the DMZ-based web01 using the commands below:
+
+`set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to web01"`<br>
+`set firewall ipv4 name WAN-to-DMZ rule 10 action accept`<br>
+`set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3`<br>
+`set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80`<br>
+`set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp`
+
+<img width="1912" height="603" alt="image" src="https://github.com/user-attachments/assets/cc7ba791-00c3-4ccd-a9e4-de8fb0650575" />
+
+Trying to ping/connect via http, it still fails. This is due to another firewall, stopping the communication on the way back out, not on the way in. To fix this, we need to tell the DMZ-to-WAN to allow established connections initiated from the WAN back out again.
+
+<img width="323" height="65" alt="image" src="https://github.com/user-attachments/assets/1b6e98b3-f730-4f4d-b1e3-fdd63e401319" />
+
+### Allowing established connections back out
+I updated my DMZ-to-WAN firewall rule that will allow connections back out:
+
+`set firewall ipv4 name DMZ-to-WAN rule 1 description "Allow packets back from DMZ to WAN"`<br>
+`set firewall ipv4 name DMZ-to-WAN rule 1 action accept`<br>
+`set firewall ipv4 name DMZ-to-WAN rule 1 state established`
+
+<img width="1904" height="433" alt="image" src="https://github.com/user-attachments/assets/49209c0a-924c-4afa-9450-9633c50b6967" />
+
+After configuration, I can test wget again.
+
+> Prior to testing, I removed the default welcome.conf file (/etc/httpd/conf.d/) from web01 and added a simple index.html (var/www/html) banner. Restart httpd after!
+
+<img width="433" height="239" alt="image" src="https://github.com/user-attachments/assets/bf03e4a7-2ab0-456d-b2b2-072b954fcb81" />
+
+<img width="882" height="657" alt="image" src="https://github.com/user-attachments/assets/c46f8c53-8bdf-408d-996f-c29e8ea2092b" />
+
+
+
 
 
 **This concludes the work for the lab!**
