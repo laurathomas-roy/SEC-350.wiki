@@ -259,6 +259,11 @@ I am able to ssh to web01 from mgmt01 now! I can see incorrect attempts via Wazu
 
 --------------
 ## Configuring fw-mgmt
+There's a lot to do here. We are also not given guidance, so I am going to go interface by interface.
+
+### LAN-to-MGMT
+Initial config:
+
 
 
 **This concludes the work for the lab!**
