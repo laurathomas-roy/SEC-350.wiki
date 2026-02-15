@@ -71,6 +71,60 @@ To test logs/events, I attempted an SSH login using an invalid user on web01. I 
 <img width="1219" height="622" alt="image" src="https://github.com/user-attachments/assets/d937e801-d430-4faf-89cb-2f335a7fce89" />
 
 ## NETWORK FIREWALLS
+### Prereq
+Before starting, I made sure:
+
+> rw01 can ping web01 via its static route, rw01 can browse to web01
+
+<img width="566" height="144" alt="image" src="https://github.com/user-attachments/assets/f00dc08e-1097-46e4-8d7f-80c203121ce2" />
+
+> wks01 can browse web01
+
+<img width="930" height="414" alt="image" src="https://github.com/user-attachments/assets/3ffd3aeb-c707-4823-bf4f-6e7044073e2d" />
+
+> wks01 can browse wazuh
+
+<img width="971" height="548" alt="image" src="https://github.com/user-attachments/assets/476799bd-5f54-4f12-86e8-6f080f938737" />
+
+> web01 can ping wazuh
+
+<img width="580" height="244" alt="image" src="https://github.com/user-attachments/assets/b4fa0d5a-6217-463f-b23f-91cbfa1585c4" />
+
+### Configuring fw01
+I first created and linked firewall zones to interfaces (eth0/1/2):
+
+<img width="359" height="143" alt="image" src="https://github.com/user-attachments/assets/fc5f50c2-144b-4534-9943-647b7ff3dcac" />
+
+### WAN and DMZ firewalls
+We want to create firewalls for WAN to DMZ and DMZ to WAN. We are going to "lock them down" with default drop directives, meaning that any traffic that does not match the rule will be denied. 
+
+`set firewall ipv4 name WAN-to-DMZ default-action drop`<br>
+`set firewall ipv4 name DMZ-to-WAN default-action drop`
+
+As well as this, we will log the violations of the firewall rules. 
+
+`set firewall ipv4 name WAN-to-DMZ default-log`<br>
+`set firewall ipv4 name DMZ-to-WAN default-log`
+
+Lastly, we assigned the firewalls to the respective direction of communication between zones.
+
+`set firewall zone WAN from DMZ firewall name DMZ-to-WAN`<br>
+`set firewall zone DMZ from WAN firewall name WAN-to-DMZ`
+
+> pay attention to how these commands are written... "WAN from DMZ" goes with "DMZ-to-WAN!"
+
+Attempting to connect to/ping web01 via rw01, it fails:
+
+<img width="437" height="128" alt="image" src="https://github.com/user-attachments/assets/60747171-85af-46af-aca1-20cc1fe3a784" />
+
+I am able to monitor the firewall logs using the following command:
+
+`tail -f /var/log/messages.1 | grep WAN`
+
+In this below log, I am able to see the default drop rule for WAN-to-DMZ via eth0 being invoked, the source and destination (rw01 and web01), and the ICMP protocol.
+
+<img width="1919" height="138" alt="image" src="https://github.com/user-attachments/assets/71d66315-3c4a-4b32-9421-6527bcfd7c94" />
+
 
 
 **This concludes the work for the lab!**
