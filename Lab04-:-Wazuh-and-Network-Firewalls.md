@@ -348,9 +348,32 @@ To test I did this correctly, I should be able to do the following on mgmt02:
 - ping to mgmt01
 - be unable to ping outside the LAN and DMZ
 
+## Testing
 
+Connectivity tests on mgmt02:
+
+<img width="617" height="632" alt="image" src="https://github.com/user-attachments/assets/09a5693f-9088-447b-a48e-b859f5cb89c2" />
+
+<img width="407" height="159" alt="image" src="https://github.com/user-attachments/assets/7c87f738-bed6-4844-b96a-f6fdabcf523c" />
+
+`show firewall zone-policy` on fw-mgmt:
+
+<img width="580" height="104" alt="image" src="https://github.com/user-attachments/assets/a649fe86-e57a-4c60-9822-335c7b301bc6" />
+
+`show firewall name LAN-to-MGMT`:
+
+<img width="720" height="283" alt="image" src="https://github.com/user-attachments/assets/71d44f20-80c1-4532-9a24-d51e465d3122" />
+
+`show firewall name MGMT-to-LAN`:
+
+<img width="722" height="248" alt="image" src="https://github.com/user-attachments/assets/9a039ccb-343f-4cc8-8abb-c9d0cd59e858" />
+
+Lastly, on mgmt01, I ran an ssh test on web01 with a test user. Below is the attempt and Wazuh log!
+
+<img width="1182" height="749" alt="image" src="https://github.com/user-attachments/assets/15959514-e79f-46fc-ad8b-a9cbab0a942f" />
 
 **This concludes the work for the lab!**
 
 # Important Notes
-* 
+* This was a really hard and time-consuming lab. I spent a lot of time ensuring that I was inputting the correct information/commands. Something that really helped me was making sure I wrote my commands using the tab-complete to combat mistyping any configurations.
+* I accidentally configured some rules wrong and it took me a while to troubleshoot. However, looking through the fw logs was incredibly helpful to see exactly why packets were being dropped!!
