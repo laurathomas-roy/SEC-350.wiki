@@ -1,5 +1,5 @@
 # Network Diagram
-HI !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+img width="707" height="679" alt="image" src="https://github.com/user-attachments/assets/26dadfa7-403a-461f-8333-7e1d5cb62fde" />
 
 |      | FW01, EDGE01       | WEB01, nginx   | LOG01          | JUMP           | RW01,traveler     | WKS01            | FW-MGMT         | MGMT01(linux)    | wazuh(mgmt)      | MGMT02(windows)  | CA               |
 |------|--------------------|----------------|----------------|----------------|-------------------|------------------|-----------------|------------------|------------------|------------------|------------------|
@@ -9,7 +9,7 @@ HI !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 | MGMT | -                  | -              | -              | -              | -                 | -                | 172.16.200.2/28 | -                | 172.16.200.10/28 | 172.16.200.11/28 | 172.16.200.12/28 |
 
 # Lab Summary
-In this lab, we configured a SIEM, Wazuh, to retrieve information from our endpoints for analysis. We also 
+In this lab, we configured a SIEM, Wazuh, to retrieve information from our endpoints for analysis. We also reconfigured our firewall rules to segment our networks, creating custom rules for how they should interact with each other.
 
 > definitions taken from the internet, not my words!!!!
 
