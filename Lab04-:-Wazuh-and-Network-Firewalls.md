@@ -264,6 +264,90 @@ There's a lot to do here. We are also not given guidance, so I am going to go in
 ### LAN-to-MGMT
 Initial config:
 
+`set firewall zone LAN`<br>
+`set firewall zone MGMT`<br>
+`set firewall zone LAN member interface eth0`<br>
+`set firewall zone MGMT member interface eth1`<br>
+
+`set firewall ipv4 name LAN-to-MGMT default-action drop`<br>
+`set firewall ipv4 name LAN-to-MGMT default-log`<br>
+`set firewall ipv4 name MGMT-to-LAN default-action drop`<br>
+`set firewall ipv4 name MGMT-to-LAN default-log`<br>
+
+`set firewall zone MGMT from LAN firewall name LAN-to-MGMT`<br>
+`set firewall zone LAN from MGMT firewall name MGMT-to-LAN`
+
+Allow 1514,1515/tcp from LAN to Wazuh:
+
+`set firewall ipv4 name LAN-to-MGMT rule 10 description "Allow 1514,1515/tcp from LAN to wazuh"`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 10 action accept`<br>
+`set firewall ipv4 name LAN-to-WAN rule 10 destination address 172.16.200.10`<br>
+`set firewall ipv4 name LAN-to-WAN rule 10 destination port 1514-1515`<br>
+`set firewall ipv4 name LAN-to-WAN rule 10 protocol tcp`
+
+<img width="508" height="193" alt="image" src="https://github.com/user-attachments/assets/2f6374a6-3930-4cc4-97a1-c345f82bf5eb" />
+
+Allow 443/tcp from mgmt01 on LAN to Wazuh:
+
+`set firewall ipv4 name LAN-to-MGMT rule 20 description "Allow 443/tcp from mgmt01 to wazuh"`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 20 action accept`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp`
+
+<img width="476" height="177" alt="image" src="https://github.com/user-attachments/assets/a7cd959a-5438-4e5f-b56b-b33f849656bd" />
+
+Allow 22/tcp from mgmt01 on LAN to Wazuh:
+
+`set firewall ipv4 name LAN-to-MGMT rule 21 description "Allow 22/tcp from mgmt01 to wazuh"`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 21 action accept`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 21 destination address 172.16.200.10`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 21 source address 172.16.150.10`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 21 destination port 22`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 21 protocol tcp`
+
+<img width="467" height="175" alt="image" src="https://github.com/user-attachments/assets/d1feb27f-ad00-4c3b-8610-5955953fb2b4" />
+
+Allow traffic back in:
+
+`set firewall ipv4 name LAN-to-MGMT rule 1 description "Allow packets back from LAN to MGMT"`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 1 action accept`<br>
+`set firewall ipv4 name LAN-to-MGMT rule 1 state established`
+
+<img width="479" height="82" alt="image" src="https://github.com/user-attachments/assets/b219025c-db9a-4b6c-aaad-aa8f6dcdd0b2" />
+
+### MGMT-to-LAN
+Allow MGMT to initiate any connection to the LAN:
+
+`set firewall ipv4 name MGMT-to-LAN rule 10 description "Allow MGMT to LAN all connections"`<br>
+`set firewall ipv4 name  MGMT-to-LAN rule 10 action accept`
+`set firewall ipv4 name MGMT-to-LAN rule 10 destination address '172.16.150.0/24'`
+
+<img width="508" height="114" alt="image" src="https://github.com/user-attachments/assets/33fb21a7-8eac-421b-9deb-afe47f895b59" />
+
+Allow MGMT to initiate any connection to the DMZ:
+
+`set firewall ipv4 name MGMT-to-LAN rule 20 description "Allow MGMT to DMZ all connections"`<br>
+`set firewall ipv4 name  MGMT-to-LAN rule 20 action accept`<br>
+`set firewall name MGMT-to-LAN rule 20 destination address '172.16.50.0/29'`
+
+<img width="467" height="114" alt="image" src="https://github.com/user-attachments/assets/c32110d6-2cc1-4931-bb03-b71ae0405473" />
+
+Allow established traffic back again:
+
+`set firewall ipv4 name MGMT-to-LAN rule 1 description "Allow packets back from MGMT to LAN"`<br>
+`set firewall ipv4 name MGMT-to-LAN rule 1 action accept`<br>
+`set firewall ipv4 name MGMT-to-LAN rule 1 state established`
+
+<img width="486" height="81" alt="image" src="https://github.com/user-attachments/assets/a79c1957-4d7f-4483-954d-4f08b72103eb" />
+
+To test I did this correctly, I should be able to do the following on mgmt02:
+
+- wget to web01
+- ping to mgmt01
+- be unable to ping outside the LAN and DMZ
+
 
 
 **This concludes the work for the lab!**
