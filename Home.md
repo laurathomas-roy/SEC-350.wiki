@@ -18,3 +18,6 @@ Welcome to the SEC-350 wiki!
 
 ### Module 04: Network Firewalls
 * [[Lab04 : Wazuh and Network Firewalls]]
+
+### Module 05: Wazuh and a Web Application Firewall
+* [[Lab05: Wazuh WAF]]
