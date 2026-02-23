@@ -73,9 +73,15 @@ I am forbidden! Going to the error logs in the apache error_log, I am able to se
 
 <img width="640" height="138" alt="image" src="https://github.com/user-attachments/assets/6b6339bc-6606-49ed-a40a-7cbc679abc50" />
 
+I am able to find this same alert in Wazuh with two types of events. One are 400 events directly from the apache logs, and the other are from mod_security!
 
+<img width="1013" height="524" alt="image" src="https://github.com/user-attachments/assets/4acf95a3-ed6c-498e-8c38-01e61887347d" />
+
+<img width="850" height="580" alt="image" src="https://github.com/user-attachments/assets/5e633e8d-c60d-49f5-9a3c-9a31839dd831" />
 
 **This concludes the work for the lab!**
 
 # Important Notes
-* 
+* This lab was very cool! It was nice to delve back into web application and security aspects in our own environment and how these pieces interact with our firewall and new WAF!
+* I had to look up escape codes for the URL in my shell, as well as the shell itself, but this was very simple to do since I remembered it from SEC-260!
+* I also had to figure out how to simply disable rules on my firewall, rather than deleting it. This was easy as I just did some tab completion on VyOS and researching through VyOS documentation!
