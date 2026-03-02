@@ -78,6 +78,19 @@ I then made sure fw01 is only listening for SSH on the LAN interface (172.16.150
 
 ## Key Generation on rw01
 
+
+## Passwordless User on Jump
+
+
+## Port Forward TCP/22 -> Jump
+
+
+## Create an account for the internal admin
+
+
+## Wazuh Agent on Jump
+
+
 **This concludes the work for the lab!**
 
 # Important Notes
