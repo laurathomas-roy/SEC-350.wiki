@@ -77,7 +77,13 @@ I then made sure fw01 is only listening for SSH on the LAN interface (172.16.150
 `set service ssh listen-address 172.16.150.2`
 
 ## Key Generation on rw01
+On rw01, I created a dedicated keypair that will only be used for ssh access to jump:
 
+<img width="679" height="197" alt="image" src="https://github.com/user-attachments/assets/5a350c3e-4fdd-4a03-bab3-3fd9963c9f6c" />
+
+
+
+> make sure to name keypair something other than the default and add a comment indicating the purpose! also add a pw when prompted:)
 
 ## Passwordless User on Jump
 
