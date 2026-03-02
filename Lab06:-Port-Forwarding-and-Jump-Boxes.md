@@ -68,6 +68,15 @@ Below shows successful IP configuration and curl to web01!
 <img width="804" height="417" alt="image" src="https://github.com/user-attachments/assets/196212ab-e9e4-47a0-8840-4b39960f9be0" />
 
 ## Firewalls and SSH
+I adjusted the firewall rules from LAN-TO-DMZ such that mgmt01 can ssh into any server on the DMZ:
+
+<img width="545" height="160" alt="image" src="https://github.com/user-attachments/assets/ff3f2303-b8a1-440f-84d0-14976f69f65e" />
+
+I then made sure fw01 is only listening for SSH on the LAN interface (172.16.150.2) and not on all interfaces (0.0.0.0/0):
+
+`set service ssh listen-address 172.16.150.2`
+
+## Key Generation on rw01
 
 **This concludes the work for the lab!**
 
