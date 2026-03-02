@@ -65,6 +65,9 @@ FIRST!!!!!!!!!!!! Set the network device to DMZ!
 
 Below shows successful IP configuration and curl to web01!
 
+<img width="804" height="417" alt="image" src="https://github.com/user-attachments/assets/196212ab-e9e4-47a0-8840-4b39960f9be0" />
+
+## Firewalls and SSH
 
 **This concludes the work for the lab!**
 
