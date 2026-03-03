@@ -10,7 +10,7 @@ HIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 | MGMT | -                  | -              | -              | -              | -                 | -                | 172.16.200.2/28 | -                | 172.16.200.10/28 | 172.16.200.11/28 | 172.16.200.12/28 |
 
 # Lab Summary
-In this lab, we 
+In this lab, we configured port forwarding to further restrict unneeded access from VMs, as well as implementing a jumpbox for access.
 
 > definitions taken from the internet, not my words!!!!
 
