@@ -1,6 +1,6 @@
 # Network Diagram
 
-HIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+<img width="815" height="755" alt="image" src="https://github.com/user-attachments/assets/868f8a30-34a2-4406-b259-9c34bacbf62b" />
 
 |      | FW01, EDGE01       | WEB01, nginx   | LOG01          | JUMP           | RW01,traveler     | WKS01            | FW-MGMT         | MGMT01(linux)    | wazuh(mgmt)      | MGMT02(windows)  | CA               |
 |------|--------------------|----------------|----------------|----------------|-------------------|------------------|-----------------|------------------|------------------|------------------|------------------|
