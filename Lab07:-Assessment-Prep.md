@@ -60,7 +60,39 @@ SSH from mgmt01 to fw01:
 Git pull/add/commit/push! It is now available in Github: [week7 fw01 conf](https://github.com/laurathomas-roy/SEC-350/blob/main/week7/lab6_fw-config.txt)
 
 ### nginx on jump01
-First, I need to install the new web server, so I need the correct internet connectivity to allow the software install. I used a similar configuration as I used previously.
+First, I need to install the new web server, so I need the correct internet connectivity to allow the software install. I used a similar configuration as I used previously:
+
+    set firewall ipv4 name DMZ-to-WAN rule 999 action 'accept'
+    set firewall ipv4 name DMZ-to-WAN rule 999 source address '172.16.50.4'
+
+<img width="551" height="149" alt="image" src="https://github.com/user-attachments/assets/7006ef71-cf18-4595-9527-875516a0851a" />
+
+Next, I installed nginx!
+
+- `sudo apt update`
+- `sudo apt install nginx`
+- `cd /var/www/html`
+- `sudo vi index.nginx-debian.html`
+
+<img width="423" height="250" alt="image" src="https://github.com/user-attachments/assets/eda37edf-afb8-4ba3-bb03-7260786e137e" />
+
+After this, I set rule 999 back to drop:
+
+`set firewall ipv4 name DMZ-to-WAN rule 999 action 'drop'`
+
+Lastly, I need to allow port 80 on jump for connectivity. I used similar commands to what was used for web01:
+
+    set firewall ipv4 name LAN-to-DMZ rule 30 action 'accept'
+    set firewall ipv4 name LAN-to-DMZ rule 30 description 'Allow 80/tcp from LAN to jump01'
+    set firewall ipv4 name LAN-to-DMZ rule 30 destination address '172.16.50.4'
+    set firewall ipv4 name LAN-to-DMZ rule 30 destination port '80'
+    set firewall ipv4 name LAN-to-DMZ rule 30 protocol 'tcp'
+
+<img width="548" height="132" alt="image" src="https://github.com/user-attachments/assets/97d104e6-9198-4a25-bd19-e1f680e8a9d8" />
+
+I can now connect to my nginx web server from mgmt01!
+
+<img width="662" height="238" alt="image" src="https://github.com/user-attachments/assets/71925698-dd06-4388-ae22-57ae2fdd22e9" />
 
 
 
