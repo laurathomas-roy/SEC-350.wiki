@@ -24,3 +24,7 @@ Welcome to the SEC-350 wiki!
 
 ### Module 06: Port Forwarding and Jump Boxes
 * [[Lab06: Port Forwarding and Jump Boxes]]
+
+### Module 07: Assessment Prep
+* [[Lab07: Assessment Prep]]
+
