@@ -15,7 +15,8 @@ In this assessment prep, we rehearsed and backed up relevant configurations that
 > definitions taken from the internet, not my words!!!!
 
 # Important Terms/Notes
-* 
+* [DHCP setup](https://medium.com/@sydasif78/setting-up-a-dhcp-server-on-ubuntu-a-guide-for-network-engineer-d620c5d7afb2)
+* [DHCP troubleshooting](https://stackoverflow.com/questions/67928140/isc-dhcp-server-status-failed-failed-with-result-exit-code)
 
 # Assessment Overview
 For the assessment, we will be given a 3-zone network to configure consisting of:
@@ -94,7 +95,49 @@ I can now connect to my nginx web server from mgmt01!
 
 <img width="662" height="238" alt="image" src="https://github.com/user-attachments/assets/71925698-dd06-4388-ae22-57ae2fdd22e9" />
 
+## Ubuntu DHCP Server
+First, I took a snapshot of jump01 so I could revert back to the proper configurations later.
 
+Next, I set rule 999 back to accept to install DHCP. Following this, I made it so the network adapter was on the LAN, as well as the netplan to be the following configuration:
+
+`sudo vi /etc/netplan/50-cloud-init.yaml`
+
+<img width="360" height="284" alt="image" src="https://github.com/user-attachments/assets/2d10150f-421c-4fff-89cc-68a735244b48" />
+
+> don't forget to `sudo netplan apply`!
+
+Next, I installed the dhcp server!
+
+`sudo apt install isc-dhcp-server`<br>
+`sudo mv /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.orig`<br>
+`sudo vi /etc/dhcp/dhcpd.conf`
+
+<img width="480" height="239" alt="image" src="https://github.com/user-attachments/assets/1cda202a-527d-4a76-9573-bdad7f2bfeaf" />
+
+`sudo vi /etc/default/isc-dhcp-server`:
+
+<img width="372" height="78" alt="image" src="https://github.com/user-attachments/assets/bb1b6bc6-3a28-400e-81cd-007aeb99a316" />
+
+Start/enable/status isc-dhcp-server:
+
+<img width="1283" height="568" alt="image" src="https://github.com/user-attachments/assets/072e1930-3665-437e-b24a-c723a5772d22" />
+
+With the DHCP service now running, I navigated to wks01 to set it up as a DHCP client. First, I went to Control Panel's Network and Sharing Center, and then to my Ethernet's IPv4 properties. I changed the IPv4 address to obtain an IP address automatically:
+
+<img width="568" height="521" alt="image" src="https://github.com/user-attachments/assets/38a36895-ec0a-417e-b896-836cf2195eef" />
+
+Lastly, I ran an `ipconfig /release` and `ipconfig /renew` in a terminal:
+
+<img width="628" height="543" alt="image" src="https://github.com/user-attachments/assets/007d605f-1b75-4c83-ac51-492ef8dd64e3" />
+
+Yayyyyyyyyyyyyyyy
+
+<img width="893" height="764" alt="image" src="https://github.com/user-attachments/assets/a2e55bbb-d891-4c1c-aede-ab0d8c503f98" />
+
+## Traveler is a Windows System
+I did some research on how to create a keypair using PuTTY, adjusting jump01's authorized_keys file to use a new Windows public key.
+
+First, I took a snapshot on mgmt02 and wks01 for practicing. 
 
 **This concludes the work for the lab!**
 
