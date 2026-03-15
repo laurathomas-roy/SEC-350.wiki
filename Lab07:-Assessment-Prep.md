@@ -1,7 +1,3 @@
-# Network Diagram
-
-<img width="815" height="755" alt="image" src="https://github.com/user-attachments/assets/868f8a30-34a2-4406-b259-9c34bacbf62b" />
-
 |      | FW01, EDGE01       | WEB01, nginx   | LOG01          | JUMP           | RW01,traveler     | WKS01            | FW-MGMT         | MGMT01(linux)    | wazuh(mgmt)      | MGMT02(windows)  | CA               |
 |------|--------------------|----------------|----------------|----------------|-------------------|------------------|-----------------|------------------|------------------|------------------|------------------|
 | WAN  | **10.0.17.133/24** | -              | -              | -              | **10.0.17.33/24** | -                | -               | -                | -                | -                | -                |
@@ -9,8 +5,8 @@
 | LAN  | 172.16.150.2/24    | -              | -              | -              | -                 | 172.16.150.50/24 | 172.16.150.3/24 | 172.16.150.10/24 | -                | -                | -                |
 | MGMT | -                  | -              | -              | -              | -                 | -                | 172.16.200.2/28 | -                | 172.16.200.10/28 | 172.16.200.11/28 | 172.16.200.12/28 |
 
-# Lab Summary
-In this assessment prep, we rehearsed and backed up relevant configurations that may be needed for the assessment.
+# Assessment Prep Summary
+In this assessment prep, we rehearsed and backed up relevant configurations that may be needed for the assessment, including firewall, SSH keypairs, DHCP, and nginx.
 
 > definitions taken from the internet, not my words!!!!
 
@@ -135,9 +131,28 @@ Yayyyyyyyyyyyyyyy
 <img width="893" height="764" alt="image" src="https://github.com/user-attachments/assets/a2e55bbb-d891-4c1c-aede-ab0d8c503f98" />
 
 ## Traveler is a Windows System
-I did some research on how to create a keypair using PuTTY, adjusting jump01's authorized_keys file to use a new Windows public key.
+I did some research on how to create a keypair using PowerShell, adjusting jump01's authorized_keys file to use a new Windows public key.
 
-First, I took a snapshot on mgmt02 and wks01 for practicing. 
+First, I took a snapshot on mgmt02 and wazuh for practicing. I want to make a keypair between the two.
+
+I began an SSH session from mgmt02 to wazuh and generated the key in PowerShell:
+
+<img width="924" height="348" alt="image" src="https://github.com/user-attachments/assets/2b96db68-5dac-4692-9110-818aaf2c6504" />
+
+Next, I added the key to the SSH agent using the following commands:
+
+    sc.exe config ssh-agent start= demand
+    sc.exe start ssh-agent
+    sc.exe query ssh-agent
+    ssh-add C:\Users\laura\.ssh\wazuh_access_key
+
+<img width="903" height="681" alt="image" src="https://github.com/user-attachments/assets/f42db334-bc24-450c-8e1f-2ee9ad3814c6" />
+
+Lastly, I added the key to wazuh:
+
+    scp C:\Users\laura\.ssh\wazuh_access_key laura@172.16.200.10:/home/laura/
+    
+
 
 **This concludes the work for the lab!**
 
