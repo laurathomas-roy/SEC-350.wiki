@@ -137,24 +137,25 @@ First, I took a snapshot on mgmt02 and wazuh for practicing. I want to make a ke
 
 I began an SSH session from mgmt02 to wazuh and generated the key in PowerShell:
 
-<img width="924" height="348" alt="image" src="https://github.com/user-attachments/assets/2b96db68-5dac-4692-9110-818aaf2c6504" />
+<img width="698" height="231" alt="image" src="https://github.com/user-attachments/assets/b01fd5c0-2a79-48e0-a16b-266cb22d6845" />
 
-Next, I added the key to the SSH agent using the following commands:
+I added the key to wazuh:
 
-    sc.exe config ssh-agent start= demand
-    sc.exe start ssh-agent
-    sc.exe query ssh-agent
-    ssh-add C:\Users\laura\.ssh\wazuh_access_key
+`scp C:\Users\laura\.ssh\wazuh_access_key laura@172.16.200.10:/home/laura/.ssh/authorized_keys`
 
-<img width="903" height="681" alt="image" src="https://github.com/user-attachments/assets/f42db334-bc24-450c-8e1f-2ee9ad3814c6" />
+I navigated to `/etc/ssh/sshd_config` and uncommented the following lines:
 
-Lastly, I added the key to wazuh:
+<img width="792" height="98" alt="image" src="https://github.com/user-attachments/assets/f5039faa-a35c-4996-b555-245c284ee042" />
 
-    scp C:\Users\laura\.ssh\wazuh_access_key laura@172.16.200.10:/home/laura/
-    
+Now, SSH into wazuh from mgmt02....
 
+<img width="876" height="548" alt="image" src="https://github.com/user-attachments/assets/4ace701c-1650-4423-b034-a4d325fc4a54" />
+
+YAYYYYYYYYYYYYYYY!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 **This concludes the work for the lab!**
 
 # Troubleshooting
-* 
+* Lab done! I ran into a few problems, mostly revolving around SSH key config between Windows and Linux. I looked at a bunch of different resources online and found some that helped me out best. I kept going through the process like I did with previous passwordless SSH configurations, and these were not exactly the same. I got it to work in the end, and I am very happy!
+* I did not run into any problems with exporting firewall configurations, but DHCP caused me some issues because it kept failing. I did some digging and realized one of the configuration files had a typo. I ended up just starting the DHCP process over again so I could start fresh, and I ran into no problems after that!
+* Overall, not terrible. I definitely learned a lot more and feel prepared for the assessment:)
