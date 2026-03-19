@@ -134,11 +134,15 @@ Lastly, I ensured everything works with the following tests:
 
 - ssh from traveler to jump
 
-
+<img width="762" height="678" alt="image" src="https://github.com/user-attachments/assets/51eba905-7c5b-48cd-858b-616d6f13946a" />
 
 - http from traveler to nginx
 
+<img width="448" height="170" alt="image" src="https://github.com/user-attachments/assets/ddd8ee68-f05c-4661-bf72-b8fe7cbdc172" />
+
 - ping from nginx to champlain.edu
+
+<img width="478" height="133" alt="image" src="https://github.com/user-attachments/assets/cc438e63-f9e7-4809-96f0-bb6bac3c66dd" />
 
 - wks01 browse to a website
 
