@@ -124,11 +124,17 @@ I am able to test the working agent by creating a failed login attempt via SSH:
 ## edge01 zones and firewalls
 I created WAN, DMZ, and LAN zones that default drops and logs, and are assigned to the proper interfaces:
 
+...I'm not writing it here. Sorry. Check my code, I have my config saved there!
+
 I then created the below firewalls and linked them the appropriate zones (making sure the default action is drop and that logging is enabled!):
+
+See above:)
 
 Lastly, I ensured everything works with the following tests:
 
 - ssh from traveler to jump
+
+
 
 - http from traveler to nginx
 
