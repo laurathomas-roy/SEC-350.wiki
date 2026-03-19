@@ -89,12 +89,17 @@ Voila!
 
 First I configured networking with MY IP address:
 
+<img width="556" height="520" alt="image" src="https://github.com/user-attachments/assets/3adc2bf5-18e2-4aca-9319-6385a27ddea4" />
+
 Then, I changed the hostname to traveler-laura:
+
+<img width="614" height="418" alt="image" src="https://github.com/user-attachments/assets/b6ef500c-f7f7-4a27-9e79-c24caf92fc35" />
 
 Next, I created a named administrative user:
 
-And I lastly ensured the default gateway and DNS point to 10.0.17.2 (this is a WAN system!):
+<img width="541" height="429" alt="image" src="https://github.com/user-attachments/assets/eca3d0ed-8cc2-4701-a650-b41ccb2d2db1" />
 
+<img width="645" height="353" alt="image" src="https://github.com/user-attachments/assets/a8955bbe-973c-4f40-899b-6c8b32714b45" />
 
 ## edge01 port forwarding
 On edge01, I configured port forwarding such that port 80 to edge01's WAN interface is translated/forwarded to nginx.
