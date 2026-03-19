@@ -28,11 +28,10 @@ For this assessment, we said goodbye to rw01, fw01, and web01. We introduced ngi
 - WKS01 obtains a leased IP from DHCP
 
 # assessment time!
-## network assignments
-### edge01- network configuration
+## edge01- network configuration
 I added three network interfaces: one for WAN, LAN, and DMZ. On the WAN interface, the upstream gateway and DNS were assigned to the class gateway: 10.0.17.2.
 
-### edge01 routing requirements
+## edge01 routing requirements
 I set my hostname to edge01-laura:
 
 Next, I configured gateway, dns, and all three IP addresses:
@@ -43,7 +42,7 @@ Forward DNS requests from DMZ and LAN interfaces and their networks. (don't forg
 
 On edge01 add RIP, advertising the DMZ Network (you may need to restart fw-mgmt for this relationship to work)
 
-### nginx
+## nginx
 **Network Segment: SEC350-DMZ**
 
 First, I set my hostname to nginx-laura and created a named sudo user:
@@ -56,7 +55,7 @@ Deleted the default welcome page and created an index page with my hostname as i
 
 Voila!
 
-### traveler
+## traveler
 **Network Segment: SEC350-WAN**
 
 First I configured networking with MY IP address:
@@ -68,18 +67,18 @@ Next, I created a named administrative user:
 And I lastly ensured the default gateway and DNS point to 10.0.17.2 (this is a WAN system!):
 
 
-### edge01 port forwarding
+## edge01 port forwarding
 On edge01, I configured port forwarding such that port 80 to edge01's WAN interface is translated/forwarded to nginx.
 
 
-### nginx wazuh agent
+## nginx wazuh agent
 First, I deleted the web01 agent from wazuh manager:
 
 Next, I installed a Wazuh Agent on nginx:
 
 I am able to test the working agent by creating a failed login attempt via SSH:
 
-### edge01 zones and firewalls
+## edge01 zones and firewalls
 I created WAN, DMZ, and LAN zones that default drops and logs, and are assigned to the proper interfaces:
 
 I then created the below firewalls and linked them the appropriate zones (making sure the default action is drop and that logging is enabled!):
@@ -100,14 +99,14 @@ Lastly, I ensured everything works with the following tests:
 
 - ssh from mgmt01 to nginx and jump
 
-### DMZ to WAN drop
+## DMZ to WAN drop
 nginx is not allowed to surf the internet. From nginx, I attempted to curl `https://champlain.edu`:
 
 It fails due to firewall restrictions:
 
 nginx -> https -> champlain.edu
 
-### dhcp
+## dhcp
 I installed a DHCP server on the LAN segment, choosing an IP address of IWNIUCHMWCIMHRIQMHRBQVIBJHCHJHWQBRIQWBIUCDNMIWD. It includes:
 
 - an IP range of 172.16.150.100-172.16.150.150
@@ -117,7 +116,7 @@ I installed a DHCP server on the LAN segment, choosing an IP address of IWNIUCHM
 Running ipconfig /release + /renew + /all, I am able to see my new DHCP server information:
 
 
-### traveler -> jump passwordless ssh
+## traveler -> jump passwordless ssh
 
 
 
