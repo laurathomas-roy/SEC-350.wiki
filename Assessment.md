@@ -29,31 +29,60 @@ For this assessment, we said goodbye to rw01, fw01, and web01. We introduced ngi
 
 # assessment time!
 ## edge01- network configuration
-I added three network interfaces: one for WAN, LAN, and DMZ. On the WAN interface, the upstream gateway and DNS were assigned to the class gateway: 10.0.17.2.
+I added three network interfaces: one for WAN, LAN, and DMZ. On the WAN interface, the upstream gateway and DNS were assigned to the class gateway: 10.0.17.2. I configured gateway, dns, and all three IP addresses:
+
+<img width="1635" height="379" alt="image" src="https://github.com/user-attachments/assets/9b6a2847-2be6-4759-9fcd-982d6551b173" />
 
 ## edge01 routing requirements
-I set my hostname to edge01-laura:
-
-Next, I configured gateway, dns, and all three IP addresses:
+I set my hostname to edge01-laura: `set system host-name edge01-laura`
 
 After this, I set NAT source rules so that DMZ and LAN hosts are masqueraded by the WAN interface (don't forget to include the MGMT source network!):
 
+<img width="1030" height="463" alt="image" src="https://github.com/user-attachments/assets/c3c06826-e9c3-40ed-9174-d44102622dc6" />
+
+<img width="1038" height="473" alt="image" src="https://github.com/user-attachments/assets/2e751a63-083d-4294-8d4a-5088d8235185" />
+
+<img width="1036" height="464" alt="image" src="https://github.com/user-attachments/assets/acacd706-5165-4c96-9d4a-2027ed9ee25d" />
+
 Forward DNS requests from DMZ and LAN interfaces and their networks. (don't forget to also accept MGMT traffic!):
 
+<img width="1829" height="389" alt="image" src="https://github.com/user-attachments/assets/1c7a94a5-922c-42bb-8eaa-bf6947dcb525" />
+
 On edge01 add RIP, advertising the DMZ Network (you may need to restart fw-mgmt for this relationship to work)
+
+<img width="1487" height="126" alt="image" src="https://github.com/user-attachments/assets/d0b0b3aa-1bc3-4f24-9888-cab440109122" />
 
 ## nginx
 **Network Segment: SEC350-DMZ**
 
 First, I set my hostname to nginx-laura and created a named sudo user:
 
+`sudo hostnamectl hostname nginx-laura`<br>
+`sudo adduser laura`<br>
+`sudo usermod -aG sudo laura`<br>
+`sudo passwd champuser`
+
 Then, I configured the networking:
+
+<img width="351" height="290" alt="image" src="https://github.com/user-attachments/assets/d3973c85-3a8f-44a9-acfa-bb843da033f5" />
 
 Lastly, I installed and enabled nginx...
 
+`sudo apt-get install nginx`
+
+<img width="1137" height="349" alt="image" src="https://github.com/user-attachments/assets/5c7af960-5a9f-4cea-ac9b-12bed0577e44" />
+
 Deleted the default welcome page and created an index page with my hostname as its content...
 
+`sudo vi index.html`
+
+<img width="552" height="134" alt="image" src="https://github.com/user-attachments/assets/32fbf012-caa4-4a4a-b3f4-e4e69039e8fb" />
+
+`sudo rm index.nginx-debian.html`
+
 Voila!
+
+<img width="767" height="222" alt="image" src="https://github.com/user-attachments/assets/47b555da-941b-4590-95ad-89ed2192a79b" />
 
 ## traveler
 **Network Segment: SEC350-WAN**
