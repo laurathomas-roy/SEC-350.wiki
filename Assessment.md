@@ -46,7 +46,81 @@ On edge01 add RIP, advertising the DMZ Network (you may need to restart fw-mgmt 
 ### nginx
 **Network Segment: SEC350-DMZ**
 
-First, I set my hostname to nginx-laura:
+First, I set my hostname to nginx-laura and created a named sudo user:
+
+Then, I configured the networking:
+
+Lastly, I installed and enabled nginx...
+
+Deleted the default welcome page and created an index page with my hostname as its content...
+
+Voila!
+
+### traveler
+**Network Segment: SEC350-WAN**
+
+First I configured networking with MY IP address:
+
+Then, I changed the hostname to traveler-laura:
+
+Next, I created a named administrative user:
+
+And I lastly ensured the default gateway and DNS point to 10.0.17.2 (this is a WAN system!):
+
+
+### edge01 port forwarding
+On edge01, I configured port forwarding such that port 80 to edge01's WAN interface is translated/forwarded to nginx.
+
+
+### nginx wazuh agent
+First, I deleted the web01 agent from wazuh manager:
+
+Next, I installed a Wazuh Agent on nginx:
+
+I am able to test the working agent by creating a failed login attempt via SSH:
+
+### edge01 zones and firewalls
+I created WAN, DMZ, and LAN zones that default drops and logs, and are assigned to the proper interfaces:
+
+I then created the below firewalls and linked them the appropriate zones (making sure the default action is drop and that logging is enabled!):
+
+Lastly, I ensured everything works with the following tests:
+
+- ssh from traveler to jump
+
+- http from traveler to nginx
+
+- ping from nginx to champlain.edu
+
+- wks01 browse to a website
+
+- show a wazuh log event from nginx and jump
+
+- browse from mgmt01 to nginx
+
+- ssh from mgmt01 to nginx and jump
+
+### DMZ to WAN drop
+nginx is not allowed to surf the internet. From nginx, I attempted to curl `https://champlain.edu`:
+
+It fails due to firewall restrictions:
+
+nginx -> https -> champlain.edu
+
+### dhcp
+I installed a DHCP server on the LAN segment, choosing an IP address of IWNIUCHMWCIMHRIQMHRBQVIBJHCHJHWQBRIQWBIUCDNMIWD. It includes:
+
+- an IP range of 172.16.150.100-172.16.150.150
+- a router of 172.16.150.2
+- a dns server of 172.16.150.2
+
+Running ipconfig /release + /renew + /all, I am able to see my new DHCP server information:
+
+
+### traveler -> jump passwordless ssh
+
+
+
 
 
 
