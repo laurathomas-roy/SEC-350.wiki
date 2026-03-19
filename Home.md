@@ -28,3 +28,6 @@ Welcome to the SEC-350 wiki!
 ### Module 07: Assessment Prep
 * [[Lab07: Assessment Prep]]
 
+### Module 08: Assessment
+* [[Assessment]]
+
