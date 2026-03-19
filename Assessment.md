@@ -104,13 +104,22 @@ Next, I created a named administrative user:
 ## edge01 port forwarding
 On edge01, I configured port forwarding such that port 80 to edge01's WAN interface is translated/forwarded to nginx.
 
+<img width="1916" height="470" alt="image" src="https://github.com/user-attachments/assets/39aeef01-742a-477a-908a-2dd07d5046c0" />
+
+<img width="1073" height="733" alt="image" src="https://github.com/user-attachments/assets/723d9469-ac19-4f74-bca9-f2592a25df17" />
 
 ## nginx wazuh agent
 First, I deleted the web01 agent from wazuh manager:
 
+<img width="698" height="414" alt="image" src="https://github.com/user-attachments/assets/732ab787-db10-45e6-959f-2babc2714040" />
+
 Next, I installed a Wazuh Agent on nginx:
 
+<img width="564" height="245" alt="image" src="https://github.com/user-attachments/assets/14a1473f-e699-4779-be80-eda2788c0bba" />
+
 I am able to test the working agent by creating a failed login attempt via SSH:
+
+<img width="1627" height="873" alt="image" src="https://github.com/user-attachments/assets/a882ad63-7466-4009-95eb-62628c6a1f95" />
 
 ## edge01 zones and firewalls
 I created WAN, DMZ, and LAN zones that default drops and logs, and are assigned to the proper interfaces:
