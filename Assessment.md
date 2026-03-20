@@ -169,9 +169,11 @@ Lastly, I ensured everything works with the following tests:
 ## DMZ to WAN drop
 nginx is not allowed to surf the internet. From nginx, I attempted to curl `https://champlain.edu`:
 
+<img width="745" height="333" alt="image" src="https://github.com/user-attachments/assets/98dc9759-75a4-4c87-bdef-8e365eb27523" />
+
 It fails due to firewall restrictions:
 
-nginx -> https -> champlain.edu
+`nginx -> https -> champlain.edu`
 
 ## dhcp
 I installed a DHCP server on the LAN segment, choosing an IP address of IWNIUCHMWCIMHRIQMHRBQVIBJHCHJHWQBRIQWBIUCDNMIWD. It includes:
