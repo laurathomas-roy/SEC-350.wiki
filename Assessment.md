@@ -144,15 +144,27 @@ Lastly, I ensured everything works with the following tests:
 
 <img width="478" height="133" alt="image" src="https://github.com/user-attachments/assets/cc438e63-f9e7-4809-96f0-bb6bac3c66dd" />
 
+> does not work after the firewall goes up, as expected!
+
 - wks01 browse to a website
 
-
+<img width="520" height="254" alt="image" src="https://github.com/user-attachments/assets/2e06c38e-07be-4249-afe0-b3c064ec314a" />
 
 - show a wazuh log event from nginx and jump
 
+<img width="765" height="445" alt="image" src="https://github.com/user-attachments/assets/e6136848-1a9e-4bd4-b7c8-f0b46dfb79ed" />
+
+<img width="605" height="413" alt="image" src="https://github.com/user-attachments/assets/c50094e5-aa8a-4cb6-8ac3-0635e6354cca" />
+
 - browse from mgmt01 to nginx
 
+<img width="617" height="255" alt="image" src="https://github.com/user-attachments/assets/7fe8ef91-4809-430a-88c2-7ee9b80861e9" />
+
 - ssh from mgmt01 to nginx and jump
+
+<img width="725" height="313" alt="image" src="https://github.com/user-attachments/assets/9ff38db2-204a-464a-9389-e07a5736cc42" />
+
+<img width="719" height="275" alt="image" src="https://github.com/user-attachments/assets/1b3e6251-6b5f-4c11-8231-5dea49252690" />
 
 ## DMZ to WAN drop
 nginx is not allowed to surf the internet. From nginx, I attempted to curl `https://champlain.edu`:
