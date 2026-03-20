@@ -146,6 +146,8 @@ Lastly, I ensured everything works with the following tests:
 
 - wks01 browse to a website
 
+
+
 - show a wazuh log event from nginx and jump
 
 - browse from mgmt01 to nginx
