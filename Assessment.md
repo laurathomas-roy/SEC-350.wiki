@@ -176,23 +176,56 @@ It fails due to firewall restrictions:
 `nginx -> https -> champlain.edu`
 
 ## dhcp
-I installed a DHCP server on the LAN segment, choosing an IP address of IWNIUCHMWCIMHRIQMHRBQVIBJHCHJHWQBRIQWBIUCDNMIWD. It includes:
+
+> i changed champuser password, added named sudo user, configured networking prior to implementing dhcp server!
+
+<img width="635" height="295" alt="image" src="https://github.com/user-attachments/assets/57d50f0c-fe44-451b-a92c-4607732661bd" />
+
+I installed a DHCP server on the LAN segment, choosing an IP address of 172.16.150.50 for dhcp-laura. It includes:
 
 - an IP range of 172.16.150.100-172.16.150.150
 - a router of 172.16.150.2
 - a dns server of 172.16.150.2
 
-Running ipconfig /release + /renew + /all, I am able to see my new DHCP server information:
+    sudo apt install isc-dhcp-server
+    sudo mv /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.orig
+    sudo vi /etc/dchp/dhcpd.conf
 
+
+<img width="353" height="184" alt="image" src="https://github.com/user-attachments/assets/48f5f4fd-8242-448a-82e2-d3e8369f737c" />
+
+    sudo vi /etc/default/isc-dhcp-server
+
+<img width="169" height="48" alt="image" src="https://github.com/user-attachments/assets/daae029d-ed7f-4f6c-b572-3ede5216c81f" />
+
+    sudo systemctl start/enable/status isc-dchp-server
+
+<img width="817" height="191" alt="image" src="https://github.com/user-attachments/assets/41ed8ace-b8e0-4322-8bb5-5355c3b4c7a1" />
+
+**ON WKS01:**
+
+<img width="382" height="364" alt="image" src="https://github.com/user-attachments/assets/287ac345-76e9-4bb9-a0d2-4258d3d01064" />
+
+Running ipconfig /release + /renew + /all on wks01, I am able to see my new DHCP server information:
+
+<img width="632" height="422" alt="image" src="https://github.com/user-attachments/assets/2d071136-7cf1-4a8c-b58c-56e0fdb2b6c6" />
+
+### Wazuh Agent
+I quickly added a Wazuh Agent for dhcp-laura:
+
+<img width="1159" height="554" alt="image" src="https://github.com/user-attachments/assets/438b7e4a-65bd-475a-94e9-e5508cf97500" />
+
+I then tested by doing an invalid ssh user!
+
+<img width="790" height="531" alt="image" src="https://github.com/user-attachments/assets/2d7814c0-a8a3-483f-acc4-541b91e01e85" />
 
 ## traveler -> jump passwordless ssh
 
+<img width="610" height="200" alt="image" src="https://github.com/user-attachments/assets/8ca5a2fd-08cd-48db-abe0-be37a3d08a63" />
 
+<img width="840" height="90" alt="image" src="https://github.com/user-attachments/assets/90558d7b-b0cd-4fe7-b9f8-3abda063b055" />
 
-
-
-
-
+<img width="545" height="520" alt="image" src="https://github.com/user-attachments/assets/f5349563-7bda-41ab-9cb0-081097a11720" />
 
 **This concludes the work for the lab!**
 
