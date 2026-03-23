@@ -28,6 +28,7 @@ I navigated to the Server Manager->Local Server page and clicked on "Disabled" n
 <img width="319" height="116" alt="image" src="https://github.com/user-attachments/assets/b08805d6-39cb-43c5-976e-65e681a7edb9" />
 
 ## Create DMZ->LAN rules for RDP
+
 wan to dmz ssh to jump<br>
 nat dest rule to forward wan ssh to jump's dmz ip (edge)<br>
 allow rdp port 3389 lan to mgmt (fw-mgmt)<br>
