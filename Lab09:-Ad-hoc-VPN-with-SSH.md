@@ -18,7 +18,21 @@ In this lab, we
 * 
 
 # Lab Procedure
+> SSH will allow me to create a remote port forwarding tunnel such that connections to a local port (on traveler) will traverse an ssh tunnel from traveler to jump, and then be forwarded to a system of my choice (mgmt02)!
 
+## Enable RDP on mgmt02
+
+
+## Create Named Local Admin
+
+
+## Create DMZ->LAN rules for RDP
+
+
+## Create LAN->MGMT rules for RDP
+
+
+## Invoke an SSH connection from Traveler to Jump
 
 **This concludes the work for the lab!**
 
