@@ -31,3 +31,5 @@ Welcome to the SEC-350 wiki!
 ### Module 08: Assessment
 * [[Assessment]]
 
+### Module 09: Remote Access
+* [[Lab09: Ad hoc VPN with SSH]]
