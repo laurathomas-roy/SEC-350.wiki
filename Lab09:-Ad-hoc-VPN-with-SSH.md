@@ -15,7 +15,7 @@ In this lab, we
 > definitions taken from the internet, not my words!!!!
 
 # Important Terms/Notes
-* 
+* https://www.tommycoolman.com/2021/08/10/securing-remote-desktop-with-ssh-tunneling/
 
 # Lab Procedure
 > SSH will allow me to create a remote port forwarding tunnel such that connections to a local port (on traveler) will traverse an ssh tunnel from traveler to jump, and then be forwarded to a system of my choice (mgmt02)!
