@@ -1,16 +1,16 @@
 # Network Diagram
 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+<img width="1083" height="856" alt="image" src="https://github.com/user-attachments/assets/36536709-9561-4fc0-aed4-78c193bfeb29" />
 
 |      | EDGE01       | nginx   | LOG01          | JUMP           | traveler     | WKS01            | FW-MGMT         | MGMT01(linux)    | wazuh(mgmt)      | MGMT02(windows)  | CA               |
 |------|--------------------|----------------|----------------|----------------|-------------------|------------------|-----------------|------------------|------------------|------------------|------------------|
 | WAN  | **10.0.17.133/24** | -              | -              | -              | **10.0.17.33/24** | -                | -               | -                | -                | -                | -                |
 | DMZ  | 172.16.50.2/29     | 172.16.50.3/29 | 172.16.50.5/29 | 172.16.50.4/29 | -                 | -                | -               | -                | -                | -                | -                |
-| LAN  | 172.16.150.2/24    | -              | -              | -              | -                 | 172.16.150.50/24 | 172.16.150.3/24 | 172.16.150.10/24 | -                | -                | -                |
+| LAN  | 172.16.150.2/24    | -              | -              | -              | -                 | DHCP (172.16.150.50) | 172.16.150.3/24 | 172.16.150.10/24 | -                | -                | -                |
 | MGMT | -                  | -              | -              | -              | -                 | -                | 172.16.200.2/28 | -                | 172.16.200.10/28 | 172.16.200.11/28 | 172.16.200.12/28 |
 
 # Lab Summary
-In this lab, we 
+In this lab, we configured an RDP connection between traveler and mgmt02 via ssh!
 
 > definitions taken from the internet, not my words!!!!
 
@@ -28,7 +28,7 @@ I navigated to the Server Manager->Local Server page and clicked on "Disabled" n
 <img width="319" height="116" alt="image" src="https://github.com/user-attachments/assets/b08805d6-39cb-43c5-976e-65e681a7edb9" />
 
 ## Create DMZ->LAN rules for RDP
-###WAN-to-DMZ: ssh to jump
+### WAN-to-DMZ: ssh to jump
 
     set firewall ipv4 name DMZ-to-WAN rule 30 description 'SSH to jump'
     set firewall ipv4 name DMZ-to-WAN rule 30 action accept
