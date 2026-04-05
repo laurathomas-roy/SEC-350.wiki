@@ -33,3 +33,6 @@ Welcome to the SEC-350 wiki!
 
 ### Module 09: Remote Access
 * [[Lab09: Ad hoc VPN with SSH]]
+
+### Module 10: Windows Logging
+* [[Lab10: Windows Logging and AD]]
