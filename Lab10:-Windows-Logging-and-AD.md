@@ -41,7 +41,7 @@ Via PowerShell, I ran the following commands to create my new domain/forest:
 Following a restart, I created a domain user/admin on mgmt02:
 
 ***
-<img width="1057" height="769" alt="image" src="https://github.com/user-attachments/assets/b1ad9cd7-5aad-41aa-9554-2fb7600cde54" />
+<img width="375" height="215" alt="image" src="https://github.com/user-attachments/assets/15b74b4b-fe6d-4cc9-87af-2840ea4cf666" />
 
 ***
 
@@ -149,9 +149,54 @@ Next, I navigated to `Control Panel > System and Security > System > Change Comp
 ***
 I can now test my domain join:
 
+<img width="785" height="696" alt="image" src="https://github.com/user-attachments/assets/1a2510fc-2ffc-4598-aa24-5e9f55759201" />
 
+***
+
+## Installing Wazuh Agents on wks01 and mgmt02
+First, I created a new wazuh group called "windows", as I have previously done with my "linux" group.
+
+<img width="558" height="332" alt="image" src="https://github.com/user-attachments/assets/e1f538a2-7db9-4ad0-b5ed-96432321ed11" />
+
+***
+Next, I deployed the new agents, as I have previously done with linux agents. However, the configuration is for a Windows OS this time:
+
+<img width="1020" height="712" alt="image" src="https://github.com/user-attachments/assets/de4041fa-2ba9-41eb-b9bc-aeebcc09fee8" />
+
+***
+<img width="787" height="175" alt="image" src="https://github.com/user-attachments/assets/b2d6b8f7-928d-43e1-b3df-dd66066e238e" />
+
+***
+I am now able to see my two new agents added:
+
+<img width="1547" height="805" alt="image" src="https://github.com/user-attachments/assets/52a268ab-1218-4da4-a401-6dad54f94394" />
+
+***
+## Wazuh Testing
+On wks01, I logged into a regular domain account (laura.thomas-roy@laura). I am able to find the workstation login event within the events for the wks01 agent:
+
+<img width="1262" height="604" alt="image" src="https://github.com/user-attachments/assets/74632b93-64bd-4198-8bff-cca192aa328d" />
+
+***
+<img width="1009" height="506" alt="image" src="https://github.com/user-attachments/assets/7ced5534-737e-4893-a390-a0bc405e3503" />
+
+***
+Next, I logged into a jump account (eviluser@laura) on wks01. It fails and I can see the event where `data.win.eventdata.targetUserName=eviluser`:
+
+<img width="876" height="560" alt="image" src="https://github.com/user-attachments/assets/c74953c7-c596-4a7d-a625-25f0876883a4" />
+
+***
+<img width="1042" height="373" alt="image" src="https://github.com/user-attachments/assets/d0c55cd0-c8af-4822-a37e-225b863beaad" />
+
+***
+And now to see the Wazuh logs:
+
+<img width="1262" height="710" alt="image" src="https://github.com/user-attachments/assets/a7b5454f-71f2-4184-b4d1-5d6a247c2123" />
+
+***
 
 **This concludes the work for the lab!**
 
 # Troubleshooting
-* 
+* Getting my wazuh agent installer copied over to mgmt02 wasn't bad at all. I just created a file on wazuh-laura, copied and pasted the installer from a google document, started an ssh session to it on both mgmt02 and wks, and copied and pasted it into powershell. 
+* I would say the only difficult part of this lab for me was the firewall configurations and the research for allowing port groups. Once I understood that a bit more and created my firewall rules, it was (relatively) smooth sailing! Windows Administration still frustrates me to work with but I didn't find this lab too terrible.
