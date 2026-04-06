@@ -36,3 +36,6 @@ Welcome to the SEC-350 wiki!
 
 ### Module 10: Windows Logging
 * [[Lab10: Windows Logging and AD]]
+
+### Module 11: Network Monitoring and Intrusion Detection
+* [[Lab11: Zeek]]
