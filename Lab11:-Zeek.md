@@ -165,9 +165,29 @@ I can also see my http.log:
 ### Traveler
 I began another capture on edge01:
 
+    timeout 60 tcpdump -i eth0 -w /tmp/traveler_capture.pcap
 
+I navigated to nginx-laura via browser and began an ssh session to jump-laura from traveler. I then sent the logs to zeek and processed the pcap:
+
+    scp /tmp/traveler_capture.pcap laura@172.16.50.6:/home/laura/traveler_capture.pcap
+    /opt/zeek/bin/zeek -C -r /home/laura/traveler_capture.pcap policy/tuning/json-logs.zeek
+
+<img width="725" height="288" alt="image" src="https://github.com/user-attachments/assets/0fe4fefc-beac-4e9d-a6a8-c4aea561e1f5" />
+
+<img width="731" height="118" alt="image" src="https://github.com/user-attachments/assets/c53b4ee0-dcb0-4616-994b-2b15fa3cc408" />
+
+Lastly, I captured an rdp session:
+
+    timeout 60 tcpdump -i eth1 -w /tmp/rdp_capture.pcap
+
+<img width="773" height="376" alt="image" src="https://github.com/user-attachments/assets/e07dfc1a-9c88-472a-b4da-c05203af1fc0" />
+
+    scp /tmp/rdp_capture.pcap laura@172.16.50.6:/home/laura/rdp_capture.pcap
+    /opt/zeek/bin/zeek -C -r /home/laura/rdp_capture.pcap policy/tuning/json-logs.zeek
+
+<img width="731" height="134" alt="image" src="https://github.com/user-attachments/assets/84521228-7a5f-4549-9b5f-c6c4831ff171" />
 
 **This concludes the work for the lab!**
 
 # Troubleshooting
-* 
+* This lab was hard. Figuring out which firewall rules and network interfaces to modify was difficult. I also found it incredibly difficult acquire the logs I needed on the correct interfaces with the correct hosts. I had to make a few modifications to make it work for me.
