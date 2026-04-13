@@ -1,6 +1,6 @@
 # Network Diagram
 
------------------PIC--------------------
+<img width="989" height="796" alt="image" src="https://github.com/user-attachments/assets/ab36567b-8029-46cf-a4fd-79ac380f7b08" />
 
 |      | EDGE01       | nginx   | LOG01          | JUMP           | traveler     | WKS01            | FW-MGMT         | ZEEK    | wazuh(mgmt)      | MGMT02(windows)  | CA               |
 |------|--------------------|----------------|----------------|----------------|-------------------|------------------|-----------------|------------------|------------------|------------------|------------------|
@@ -187,7 +187,9 @@ Lastly, I captured an rdp session:
 
 <img width="731" height="134" alt="image" src="https://github.com/user-attachments/assets/84521228-7a5f-4549-9b5f-c6c4831ff171" />
 
+***
 **This concludes the work for the lab!**
+
 
 # Troubleshooting
 * This lab was hard. Figuring out which firewall rules and network interfaces to modify was difficult. I also found it incredibly difficult acquire the logs I needed on the correct interfaces with the correct hosts. I had to make a few modifications to make it work for me.
